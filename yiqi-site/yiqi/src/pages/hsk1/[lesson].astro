@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import DownloadButton from '../../components/DownloadButton.astro';
+import CharacterCard from '../../components/CharacterCard.astro';
+import StrokePlayer from '../../components/StrokePlayer.astro';
+import PracticeSheet from '../../components/PracticeSheet.astro';
+import Quiz from '../../components/Quiz.astro';
+import { lessons, characters } from '../../lib/data';
+import { lessonQuiz } from '../../lib/quiz';
+import '../../styles/pinyin.css';
+export function getStaticPaths() { return lessons.map((l) => ({ params: { lesson: String(l.n) }, props: { l } })); }
+const { l } = Astro.props;
+const quiz = lessonQuiz(l.characters, characters);
+---
+<Base title={`HSK 1, lesson ${l.n}`}>
+  <div class="wrap band">
+    <div class="title-row"><h1>Lesson {l.n}</h1><DownloadButton variant="outline" /></div>
+    <p><a href="/start-here">Pinyin and tones</a></p>
+    <p id="audio-status" role="status"></p>
+    {l.characters.length === 0 ? (
+      <p class="box">TODO: the vocabulary for this lesson has not been added yet. You can try the preview <a href="/characters">characters</a>.</p>
+    ) : (
+      <>
+        <p><span lang="zh-Hans">{l.characters.map((c) => c.char).join(' ')}</span> · {l.characters.length} characters</p>
+        <h2>Vocabulary</h2>
+        <ul class="grid cards">{l.characters.map((c) => <CharacterCard c={c} />)}</ul>
+        <h2>Stroke order</h2>
+        <StrokePlayer list={l.characters} />
+        <h2>Practice sheet</h2>
+        {l.characters.map((c) => <PracticeSheet c={c} />)}
+        {quiz.length > 0 && <Quiz id="lesson-quiz" title="Mini quiz" items={quiz} store={`lesson-${l.n}`} />}
+        <button type="button" class="btn btn-primary" id="complete" data-n={l.n}>Mark lesson complete</button>
+      </>
+    )}
+    <nav class="pager" aria-label="Lessons">
+      {l.n > 1 ? <a class="btn btn-outline" href={`/hsk1/${l.n - 1}`}>← Lesson {l.n - 1}</a> : <span />}
+      {l.n < 15 ? <a class="btn btn-outline" href={`/hsk1/${l.n + 1}`}>Lesson {l.n + 1} →</a> : <span />}
+    </nav>
+  </div>
+</Base>
+<script>
+  import { read, write } from '../../lib/progress';
+  const b = document.getElementById('complete');
+  if (b) {
+    const n = Number(b.dataset.n);
+    const paint = () => (b.textContent = read().done.includes(n) ? '✓ Completed (undo)' : 'Mark lesson complete');
+    b.addEventListener('click', () => {
+      const p = read();
+      p.done = p.done.includes(n) ? p.done.filter((x) => x !== n) : [...p.done, n];
+      write(p); paint();
+    });
+    paint();
+  }
+</script>

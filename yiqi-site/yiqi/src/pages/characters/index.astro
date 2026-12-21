@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { characters, isPreview } from '../../lib/data';
+import '../../styles/pinyin.css';
+const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+---
+<Base title="Characters">
+  <div class="wrap band">
+    <h1>Characters</h1>
+    {isPreview && <p class="box">Preview set: {characters.length} characters named in the site plan. The full HSK 1 list and meanings are still to be added.</p>}
+    <div class="filters">
+      <label>Search <input type="search" id="q" placeholder="好, hao or meaning" /></label>
+      <label>Lesson <select id="lesson" disabled={isPreview}><option value="">All</option>{Array.from({ length: 15 }, (_, i) => <option value={i + 1}>{i + 1}</option>)}</select></label>
+    </div>
+    <p id="count" class="todo" role="status">{characters.length} characters</p>
+    <ul class="grid small">
+      {characters.map((c) => (
+        <li data-search={[c.char, ...c.readings, ...c.readings.map(plain), c.english ?? ''].join(' ').toLowerCase()} data-lesson={c.lesson ?? ''}>
+          <a class="box center lesson-link" href={`/characters/${c.char}`}>
+            <span class="zh" lang="zh-Hans">{c.char}</span><span class="py" lang="zh-Latn">{c.readings.join(' / ')}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+<script>
+  const q = document.getElementById('q') as HTMLInputElement;
+  const lesson = document.getElementById('lesson') as HTMLSelectElement;
+  const items = [...document.querySelectorAll<HTMLElement>('[data-search]')];
+  function filter() {
+    const text = q.value.trim().toLowerCase();
+    let n = 0;
+    for (const li of items) {
+      li.hidden = !li.dataset.search!.includes(text) || (!!lesson.value && li.dataset.lesson !== lesson.value);
+      if (!li.hidden) n++;
+    }
+    document.getElementById('count')!.textContent = n ? `${n} characters` : 'No characters match.';
+  }
+  q.addEventListener('input', filter);
+  lesson.addEventListener('change', filter);
+</script>

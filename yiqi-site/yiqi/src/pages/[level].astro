@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import ComingNext from '../components/ComingNext.astro';
+import levels from '../data/levels.json';
+export function getStaticPaths() {
+  return levels.filter((l) => l.status === 'locked').map((l) => ({ params: { level: l.id }, props: { title: l.title } }));
+}
+const { title } = Astro.props;
+---
+<Base title={`${title} is coming soon`}>
+  <ComingNext title={`${title} is coming soon`} note="This level is locked for now. HSK 1 is open." />
+</Base>

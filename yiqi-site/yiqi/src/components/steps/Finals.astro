@@ -1,0 +1,20 @@
+---
+import data from '../../data/pinyin.json';
+import Example from '../Example.astro';
+---
+<p>The final is everything after the initial.</p>
+{data.finals.map((g) => (
+  <section class="group">
+    <h2>{g.group}</h2>
+    <ul class="grid">
+      {g.items.map((i) => (
+        <li class="box center"><span class="sound">{i.sound}</span>{i.example ? <Example {...i.example} /> : <p class="todo">Example to come</p>}</li>
+      ))}
+    </ul>
+  </section>
+))}
+<section class="box">
+  <h2>The special “i”</h2>
+  <p>After zh, ch, sh, r, z, c and s, the letter i is not the vowel in <span lang="zh-Hans">你</span>. It is a buzzed sound: zhi, chi, shi, ri, zi, ci, si.</p>
+  <div class="row"><Example zh="是" pinyin="shì" /><Example zh="吃" pinyin="chī" /><Example zh="字" pinyin="zì" /></div>
+</section>

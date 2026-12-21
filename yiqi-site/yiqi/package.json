@@ -1,0 +1,32 @@
+{
+  "name": "yiqi",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm test && node scripts/check-pinyin.mjs && astro check && astro build",
+    "preview": "astro preview",
+    "contrast": "node scripts/check-contrast.mjs",
+    "check": "node scripts/check-pinyin.mjs && node scripts/check-contrast.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/noto-sans-sc": "^5.3.2",
+    "@fontsource/noto-serif-sc": "^5.3.2",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/source-sans-3": "^5.3.2",
+    "astro": "^7.5.2",
+    "hanzi-writer": "^3.7.3",
+    "hanzi-writer-data": "^2.0.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.8",
+    "axe-core": "^4.14.1",
+    "typescript": "^6.0.3"
+  },
+  "type": "module"
+}

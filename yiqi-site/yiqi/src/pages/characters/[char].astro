@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import AudioButton from '../../components/AudioButton.astro';
+import Breakdown from '../../components/Breakdown.astro';
+import StrokePlayer from '../../components/StrokePlayer.astro';
+import PracticeSheet from '../../components/PracticeSheet.astro';
+import { characters } from '../../lib/data';
+import { toneName } from '../../lib/pinyin';
+import '../../styles/pinyin.css';
+export function getStaticPaths() { return characters.map((c) => ({ params: { char: c.char }, props: { c } })); }
+const { c } = Astro.props;
+---
+<Base title={`${c.char} ${c.readings.join(' / ')}`}>
+  <div class="wrap band">
+    <p><a href="/characters">← All characters</a></p>
+    <div class="box center">
+      <h1 class="hero-char" lang="zh-Hans">{c.char}</h1>
+      {c.english ? <p>{c.english}</p> : <p class="todo">Meaning to come</p>}
+      {c.syllables.map((s) => (
+        <>
+          <span class="py big" lang="zh-Latn">{s.pinyin}</span>
+          <AudioButton say={c.char} label={`${s.pinyin}, ${toneName(s.tone)}`} />
+          <Breakdown syllable={s} />
+        </>
+      ))}
+      {c.notes && <p>{c.notes}</p>}
+      <p class="todo">{c.strokes} strokes{c.lesson && ` · Lesson ${c.lesson}`}</p>
+    </div>
+    <p id="audio-status" role="status"></p>
+    <h2>Stroke order</h2>
+    <StrokePlayer list={[c]} />
+    <h2>Practice sheet</h2>
+    <PracticeSheet c={c} />
+  </div>
+</Base>

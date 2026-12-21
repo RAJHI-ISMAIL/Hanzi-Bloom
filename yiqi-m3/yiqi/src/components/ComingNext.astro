@@ -1,0 +1,9 @@
+---
+interface Props { title: string; note: string }
+const { title, note } = Astro.props;
+---
+<div class="wrap band">
+  <h1>{title}</h1>
+  <p>{note}</p>
+  <a class="btn btn-outline" href="/">Back to home</a>
+</div>

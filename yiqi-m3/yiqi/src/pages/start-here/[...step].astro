@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import data from '../../data/pinyin.json';
+import Sounds from '../../components/steps/Sounds.astro';
+import Tones from '../../components/steps/Tones.astro';
+import Initials from '../../components/steps/Initials.astro';
+import Finals from '../../components/steps/Finals.astro';
+import Spelling from '../../components/steps/Spelling.astro';
+import TrickyPairs from '../../components/steps/TrickyPairs.astro';
+import ToneChanges from '../../components/steps/ToneChanges.astro';
+import Practice from '../../components/steps/Practice.astro';
+import '../../styles/pinyin.css';
+
+export function getStaticPaths() {
+  return data.steps.map((s, i) => ({ params: { step: s.slug || undefined }, props: { i } }));
+}
+const { i } = Astro.props;
+const views = [Sounds, Tones, Initials, Finals, Spelling, TrickyPairs, ToneChanges, Practice];
+const View = views[i];
+const href = (slug: string) => (slug ? `/start-here/${slug}` : '/start-here');
+const prev = data.steps[i - 1], next = data.steps[i + 1];
+---
+<Base title={data.steps[i].title}>
+  <div class="wrap module">
+    <nav class="steps-nav" aria-label="Start Here steps">
+      <ol>
+        {data.steps.map((s, n) => (
+          <li><a href={href(s.slug)} aria-current={n === i ? 'step' : undefined}><b>{n + 1}</b> <span>{s.title}</span></a></li>
+        ))}
+      </ol>
+    </nav>
+    <article>
+      <h1>{data.steps[i].title}</h1>
+      <p class="notice">Audio uses your device’s Chinese voice for now, which may be less accurate than a recording.</p>
+      <p id="audio-status" role="status"></p>
+      <View />
+      <nav class="pager" aria-label="Previous and next">
+        {prev ? <a class="btn btn-outline" href={href(prev.slug)}>← Previous</a> : <span />}
+        {next ? <a class="btn btn-primary" href={href(next.slug)}>Next →</a> : <a class="btn btn-primary" href="/hsk1">Go to HSK 1</a>}
+      </nav>
+    </article>
+  </div>
+</Base>
+<script>
+  // Keep the current step visible in the phone stepper (horizontal scroll only).
+  const current = document.querySelector<HTMLElement>('.steps-nav [aria-current]');
+  const list = current?.closest('ol');
+  if (current && list) list.scrollLeft += current.getBoundingClientRect().left - list.getBoundingClientRect().left - 8;
+</script>

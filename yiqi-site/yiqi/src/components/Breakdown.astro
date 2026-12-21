@@ -1,0 +1,11 @@
+---
+import { toneName, type Syllable } from '../lib/pinyin';
+import ToneIcon from './ToneIcon.astro';
+interface Props { syllable: Syllable }
+const { initial, final, tone } = Astro.props.syllable;
+---
+<ul class="chips">
+  <li class:list={['chip', { empty: !initial }]}><small>Initial</small><strong>{initial || '∅'}</strong></li>
+  <li class="chip sky"><small>Final</small><strong>{final}</strong></li>
+  <li class="chip" style={`background: var(--card); border: 2px solid var(--tone-${tone})`}><small>Tone</small><strong><ToneIcon tone={tone} />{tone || '·'}<span class="sr"> {toneName(tone)}</span></strong></li>
+</ul>

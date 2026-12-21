@@ -1,0 +1,20 @@
+---
+const flowers = [[62, 46, 1.2], [118, 74, .9], [170, 58, 1.1], [214, 104, .8], [96, 24, .7], [150, 108, .7]];
+---
+<svg class="art" viewBox="0 0 420 300" aria-hidden="true">
+  <g fill="var(--roof)">
+    <path d="M190 210q60-8 92-52q30 44 122 52l-10 10q-48-6-70-14h-90q-30 10-40 14z"/>
+    <path d="M222 254q45-6 66-34q24 30 92 34l-8 9q-35-4-52-10h-60q-20 8-32 10z"/>
+    <rect x="262" y="220" width="10" height="22"/><rect x="316" y="220" width="10" height="22"/>
+    <rect x="262" y="262" width="10" height="38"/><rect x="316" y="262" width="10" height="38"/>
+    <circle cx="282" cy="152" r="5"/>
+  </g>
+  <path d="M0 20q80 40 130 40t110 60M96 56q0-24 16-40M140 66q0 30 20 46" fill="none" stroke="var(--ink-soft)" stroke-width="5" stroke-linecap="round"/>
+  {flowers.map(([x, y, k]) => (
+    <g transform={`translate(${x} ${y}) scale(${k})`}>
+      {[0, 72, 144, 216, 288].map((a) => <ellipse cy="-11" rx="8" ry="11" fill="var(--blossom)" transform={`rotate(${a})`} />)}
+      <circle r="4" fill="var(--blossom-deep)" />
+    </g>
+  ))}
+</svg>
+<style>.art { inline-size: min(100%, 420px); block-size: auto; }</style>

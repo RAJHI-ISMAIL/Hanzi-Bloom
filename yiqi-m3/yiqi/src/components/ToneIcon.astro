@@ -1,0 +1,8 @@
+---
+interface Props { tone: number }
+const { tone } = Astro.props;
+const paths: Record<number, string> = { 1: 'M3 6h18', 2: 'M3 19 21 5', 3: 'M3 9l7 10 11-12', 4: 'M3 5l18 14' };
+---
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={`var(--tone-${tone})`} stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {tone === 0 ? <circle cx="12" cy="12" r="2.5" fill="var(--tone-0)" /> : <path d={paths[tone]} />}
+</svg>

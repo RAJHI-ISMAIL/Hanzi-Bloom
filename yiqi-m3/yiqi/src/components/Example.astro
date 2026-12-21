@@ -1,0 +1,10 @@
+---
+import AudioButton from './AudioButton.astro';
+interface Props { zh: string | null; pinyin: string }
+const { zh, pinyin } = Astro.props;
+---
+<div class="ex">
+  {zh && <span class="zh" lang="zh-Hans">{zh}</span>}
+  <span class="py" lang="zh-Latn">{pinyin}</span>
+  {zh && <AudioButton say={zh} label={`${zh}, ${pinyin}`} />}
+</div>

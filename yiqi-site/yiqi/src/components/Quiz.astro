@@ -1,0 +1,79 @@
+---
+import type { QuizItem } from '../lib/quiz';
+interface Props { id: string; title: string; items: QuizItem[]; store?: string }
+const { id, title, items, store } = Astro.props;
+---
+<section class="quiz" data-items={JSON.stringify(items)} data-store={store} aria-labelledby={id}>
+  <h2 id={id}>{title}</h2>
+  <div class="bar"><span></span></div>
+  <p class="count"></p>
+  <p class="prompt"></p>
+  <button type="button" class="btn btn-outline play">Play the sound</button>
+  <div class="options"></div>
+  <p class="feedback" role="status"></p>
+  <button type="button" class="btn btn-primary next" hidden>Next</button>
+  <noscript><p>This quiz needs JavaScript.</p></noscript>
+</section>
+<script>
+  import { speak } from '../lib/speak';
+  import { read, write } from '../lib/progress';
+  import type { QuizItem as Item } from '../lib/quiz';
+  document.querySelectorAll<HTMLElement>('.quiz').forEach((root) => {
+    const q = <T extends Element>(s: string) => root.querySelector<T & HTMLElement>(s)!;
+    const all: Item[] = JSON.parse(root.dataset.items!);
+    let order: Item[] = [], n = 0, score = 0;
+    const next = q<HTMLButtonElement>('.next'), fb = q('.feedback'), box = q('.options'), play = q<HTMLButtonElement>('.play');
+    function show() {
+      const item = order[n];
+      q('.count').textContent = `Question ${n + 1} of ${order.length}`;
+      q('.bar span').style.inlineSize = `${(n / order.length) * 100}%`;
+      fb.textContent = ''; fb.className = 'feedback'; next.hidden = true; play.hidden = !item.say;
+      q('.prompt').textContent = item.prompt ?? '';
+      box.replaceChildren(...item.options.map((o) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = o; b.className = 'answer';
+        b.onclick = () => {
+          const ok = o === item.answer;
+          if (ok) score++;
+          box.querySelectorAll('button').forEach((x) => {
+            x.disabled = true;
+            if (x.textContent === item.answer) x.classList.add('right');
+          });
+          if (!ok) b.classList.add('wrong');
+          fb.textContent = ok ? `✓ Correct: ${item.show}` : `✗ Not quite. It was ${item.answer}: ${item.show}`;
+          fb.classList.add(ok ? 'ok' : 'no');
+          q('.bar span').style.inlineSize = `${((n + 1) / order.length) * 100}%`;
+          next.textContent = n + 1 < order.length ? 'Next' : 'See score';
+          next.hidden = false; next.focus();
+        };
+        return b;
+      }));
+    }
+    function start() { order = [...all].sort(() => Math.random() - 0.5); n = 0; score = 0; show(); }
+    play.onclick = () => speak(order[n].say!);
+    next.onclick = () => {
+      if (next.textContent === 'Try again') return start();
+      if (++n < order.length) return show();
+      box.replaceChildren(); play.hidden = true; q('.count').textContent = '';
+      fb.className = 'feedback'; fb.textContent = `You got ${score} of ${order.length}.`;
+      next.textContent = 'Try again';
+      q('.prompt').textContent = '';
+      const key = root.dataset.store;
+      if (key) { const p = read(); p.scores[key] = score; write(p); }
+    };
+    start();
+  });
+</script>
+<style is:global>
+  .quiz { background: var(--card); border: 1px solid var(--stone); border-radius: 12px; padding: var(--s5); margin-block-end: var(--s5); }
+  .quiz .bar { block-size: 8px; background: var(--blossom); border-radius: 999px; overflow: hidden; }
+  .quiz .bar span { display: block; block-size: 100%; background: var(--seal); }
+  .quiz .count { color: var(--ink-muted); font-size: var(--text-small); margin-block: var(--s2); }
+  .quiz .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: var(--s3); margin-block: var(--s4); }
+  .quiz .answer { min-block-size: 56px; font: 700 1.375rem var(--font-body); color: var(--ink); background: var(--paper); border: 2px solid var(--stone); border-radius: 12px; cursor: pointer; }
+  .quiz .answer:disabled { cursor: default; }
+  .quiz .answer.right { border-color: var(--ok); outline: 2px solid var(--ok); }
+  .quiz .answer.right::after { content: " ✓"; }
+  .quiz .answer.wrong { border-color: var(--error); }
+  .quiz .answer.wrong::after { content: " ✗"; }
+</style>

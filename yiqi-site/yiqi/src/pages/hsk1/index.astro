@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import DownloadButton from '../../components/DownloadButton.astro';
+import { lessons } from '../../lib/data';
+import '../../styles/pinyin.css';
+---
+<Base title="HSK 1">
+  <div class="wrap band">
+    <div class="title-row"><h1>HSK 1</h1><DownloadButton variant="outline" /></div>
+    <p>New to pinyin? <a href="/start-here">Start here</a> before lesson 1.</p>
+    <ul class="grid">
+      {lessons.map((l) => (
+        <li><a class="box center lesson-link" href={`/hsk1/${l.n}`} data-lesson={l.n}>
+          <span class="sound">{l.n}</span><span>Lesson {l.n}</span>
+          <span class="todo">{l.characters.length ? `${l.characters.length} characters` : 'Vocabulary to come'}</span>
+          <span class="done" hidden>✓ Completed</span>
+        </a></li>
+      ))}
+    </ul>
+    <button type="button" class="btn btn-outline" id="reset">Reset progress</button>
+    <p id="reset-status" role="status"></p>
+  </div>
+</Base>
+<script>
+  import { read, reset } from '../../lib/progress';
+  const paint = () => {
+    const done = read().done;
+    document.querySelectorAll<HTMLElement>('[data-lesson]').forEach((a) => (a.querySelector<HTMLElement>('.done')!.hidden = !done.includes(Number(a.dataset.lesson))));
+  };
+  paint();
+  document.getElementById('reset')!.addEventListener('click', () => {
+    if (!confirm('Erase your saved progress on this device?')) return;
+    reset(); paint();
+    document.getElementById('reset-status')!.textContent = 'Progress erased.';
+  });
+</script>

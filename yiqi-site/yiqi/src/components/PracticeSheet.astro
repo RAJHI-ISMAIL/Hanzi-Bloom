@@ -1,0 +1,24 @@
+---
+import type { Character } from '../lib/data';
+interface Props { c: Character }
+const { c } = Astro.props;
+const n = c.strokes;
+// each box: how many strokes to draw, and which one is new
+const boxes = [
+  { upto: n, mode: 'full' },
+  ...Array.from({ length: n }, (_, i) => ({ upto: i + 1, mode: 'step' })),
+  ...Array.from({ length: 3 }, () => ({ upto: n, mode: 'trace' })),
+  ...Array.from({ length: 3 }, () => ({ upto: 0, mode: 'empty' })),
+];
+---
+<div class="sheet" tabindex="0" role="region" aria-label={`Practice row for ${c.char}`}>
+  {boxes.map((b) => (
+    <svg viewBox="0 0 1024 1024" aria-hidden="true">
+      <path class="guide" d="M512 0V1024M0 512H1024" />
+      <g transform="translate(0 900) scale(1 -1)">
+        {c.data.strokes.slice(0, b.upto).map((d, i) => <path d={d} class={b.mode === 'trace' ? 'trace' : b.mode === 'step' && i === b.upto - 1 ? 'new' : 'ink'} />)}
+      </g>
+      {b.mode === 'step' && <text x="40" y="120">{b.upto}</text>}
+    </svg>
+  ))}
+</div>

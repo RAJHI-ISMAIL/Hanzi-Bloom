@@ -1,0 +1,26 @@
+:root {
+  --paper: #FBF4EE; --card: #FFFFFF; --sky: #D9E3DE; --stone: #E3D6CC;
+  --seal: #B83A2E; --seal-dark: #8F2A21; --seal-soft: #F3DAD6;
+  --blossom: #E9A9B8; --blossom-deep: #D97A93; --roof: #3F6F6A;
+  --ink: #2B2B2B; --ink-soft: #4A4A45; --ink-muted: #6B6B66;
+  --grid-border: #D49A95; --grid-guide: #E8B4B0; --trace: #CFCFCF;
+  --ok: #3F7F5F; --warn: #C98A2B; --error: #B83A2E;
+  --locked-bg: #EFE7DF; --locked-ink: #8A8A85;
+  /* Added: --locked-ink fails AA as text on --locked-bg; use this for locked *text*. */
+  --locked-text: #62625D;
+  --tone-1: #C0392B; --tone-2: #C98A2B; --tone-3: #3F7F5F; --tone-4: #3F6F8F; --tone-0: #8A8A85;
+  --on-seal: #FFFFFF;
+  --shadow: 0 1px 2px rgba(43, 43, 43, .06);
+
+  --font-zh-serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-zh-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-heading: "Playfair Display", "Noto Serif SC", Georgia, serif;
+  --font-body: "Source Sans 3", "Noto Sans SC", system-ui, sans-serif;
+
+  --text-hero-char: clamp(6rem, 12vw, 7.5rem);
+  --text-h1: clamp(2.25rem, 5vw, 2.75rem);
+  --text-body: 1.0625rem;
+  --text-small: .875rem;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+}

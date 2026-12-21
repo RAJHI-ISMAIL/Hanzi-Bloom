@@ -1,0 +1,30 @@
+---
+interface Props { id: string; title: string; status: string; description: string; lessons?: number; characters?: number }
+const { id, title, status, description, lessons, characters } = Astro.props;
+const locked = status !== 'open';
+---
+{locked ? (
+  <div class="card locked" tabindex="0" role="group" aria-disabled="true" aria-label={`${title}, locked, coming soon`}>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+    </svg>
+    <h3>{title}</h3>
+    <p>Coming soon</p>
+  </div>
+) : (
+  <div class="card open">
+    <h3>{title}</h3>
+    <p>{description}<br />{lessons} lessons · {characters} characters</p>
+    <a class="btn btn-primary" href={`/${id}`}>Start learning</a>
+  </div>
+)}
+<style>
+  .card { border-radius: 12px; border: 1px solid var(--stone); padding: var(--s5); }
+  h3 { margin-block-end: var(--s2); font-size: 1.5rem; }
+  p { margin-block-end: 0; }
+  .open { grid-column: 1 / -1; background: var(--card); border-inline-start: 6px solid var(--seal); box-shadow: var(--shadow); }
+  .open .btn { margin-block-start: var(--s4); }
+  .locked { background: var(--locked-bg); color: var(--locked-text); }
+  .locked h3 { color: var(--locked-text); margin-block-start: var(--s2); }
+  .locked svg { color: var(--locked-ink); }
+</style>

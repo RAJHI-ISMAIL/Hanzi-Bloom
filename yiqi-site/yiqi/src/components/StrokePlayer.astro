@@ -1,0 +1,92 @@
+---
+import type { Character } from '../lib/data';
+interface Props { list: Character[] }
+const { list } = Astro.props;
+---
+<div class="player box center" data-chars={JSON.stringify(list.map((c) => ({ char: c.char, data: c.data })))}>
+  {list.length > 1 && (
+    <div class="picker" role="group" aria-label="Choose a character">
+      {list.map((c, i) => <button type="button" data-i={i} lang="zh-Hans" aria-pressed={i === 0 ? 'true' : 'false'}>{c.char}</button>)}
+    </div>
+  )}
+  <div class="tian"><div class="target"></div></div>
+  <p class="status" role="status"></p>
+  <div class="controls">
+    <button type="button" class="btn btn-primary" data-do="play">Play</button>
+    <button type="button" class="btn btn-outline" data-do="pause">Pause</button>
+    <button type="button" class="btn btn-outline" data-do="back">Step back</button>
+    <button type="button" class="btn btn-outline" data-do="step">Step forward</button>
+    <button type="button" class="btn btn-outline" data-do="write">Now you write it</button>
+    <label>Speed <select><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+  </div>
+  <noscript><p>Stroke animation needs JavaScript. The practice sheet shows the order.</p></noscript>
+</div>
+<script>
+  import HanziWriter from 'hanzi-writer';
+  document.querySelectorAll<HTMLElement>('.player').forEach((root) => {
+    const list = JSON.parse(root.dataset.chars!);
+    const target = root.querySelector<HTMLElement>('.target')!;
+    const status = root.querySelector<HTMLElement>('.status')!;
+    const speed = root.querySelector('select')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+    let writer: HanziWriter, current = 0, step = 0, run = 0, paused = false;
+    const total = () => list[current].data.strokes.length;
+    const size = Math.min(260, root.clientWidth - 40);
+
+    function load(i: number) {
+      run++; current = i; step = total(); paused = false;
+      writer?.cancelQuiz(); target.replaceChildren();
+      writer = HanziWriter.create(target, list[i].char, {
+        width: size, height: size, padding: 12,
+        charDataLoader: () => list[i].data,
+        strokeColor: css('--ink'), outlineColor: css('--trace'), drawingColor: css('--seal'),
+        highlightColor: css('--seal'), radicalColor: css('--ink'),
+        strokeAnimationSpeed: Number(speed.value), delayBetweenStrokes: 250,
+      });
+      status.textContent = `${total()} strokes`;
+      root.querySelector<HTMLElement>('[data-do="play"]')!.hidden = reduced.matches;
+      root.querySelector<HTMLElement>('[data-do="pause"]')!.hidden = reduced.matches;
+      speed.parentElement!.hidden = reduced.matches;
+    }
+    async function showUpTo(n: number) {
+      const mine = ++run;
+      writer.cancelQuiz();
+      await writer.hideCharacter({ duration: 0 });
+      await writer.showOutline({ duration: 0 });
+      for (let k = 0; k < n && mine === run; k++) {
+        if (k === n - 1 && !reduced.matches) await writer.animateStroke(k);
+        else await writer.animateStroke(k, { strokeAnimationSpeed: 1000 } as never);
+      }
+    }
+    root.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest('button');
+      if (!b) return;
+      if (b.dataset.i) {
+        root.querySelectorAll('[data-i]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        return load(Number(b.dataset.i));
+      }
+      const action = b.dataset.do;
+      if (action === 'play') {
+        if (paused) { paused = false; writer.resumeAnimation(); return; }
+        run++; step = total(); writer.cancelQuiz(); status.textContent = 'Watch the order';
+        writer.animateCharacter();
+      } else if (action === 'pause') { paused = true; writer.pauseAnimation(); }
+      else if (action === 'step' || action === 'back') {
+        paused = false;
+        step = action === 'step' ? (step >= total() ? 1 : step + 1) : Math.max(0, step - 1);
+        status.textContent = `Stroke ${step} of ${total()}`;
+        showUpTo(step);
+      } else if (action === 'write') {
+        run++; step = total(); status.textContent = 'Draw the strokes in order';
+        writer.quiz({
+          onMistake: () => (status.textContent = 'Not that one, try again'),
+          onCorrectStroke: (s) => (status.textContent = `Good. ${s.strokesRemaining} left`),
+          onComplete: (s) => (status.textContent = `Done with ${s.totalMistakes} mistakes`),
+        });
+      }
+    });
+    speed.addEventListener('change', () => load(current));
+    load(0);
+  });
+</script>

@@ -1,0 +1,16 @@
+---
+import AudioButton from '../AudioButton.astro';
+import ToneIcon from '../ToneIcon.astro';
+---
+<p>Every Mandarin syllable is built from up to three parts: an <strong>initial</strong> (the opening sound), a <strong>final</strong> (the rest) and a <strong>tone</strong> (the pitch).</p>
+<div class="box example">
+  <span class="hero-char" lang="zh-Hans">好</span>
+  <span class="py big" lang="zh-Latn">hǎo</span>
+  <AudioButton say="好" label="hǎo, third tone" />
+  <ul class="chips">
+    <li class="chip"><small>Initial</small><strong>h</strong></li>
+    <li class="chip sky"><small>Final</small><strong>ao</strong></li>
+    <li class="chip tone3"><small>Tone</small><strong><ToneIcon tone={3} /> ǎ 3rd</strong></li>
+  </ul>
+</div>
+<p>Some syllables have no initial. In <span class="py">ān</span> <span lang="zh-Hans">安</span> there is only a final and a tone.</p>

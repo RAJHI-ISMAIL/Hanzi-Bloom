@@ -1,0 +1,858 @@
+{
+ "steps": [
+  {
+   "slug": "",
+   "title": "How Mandarin sounds work"
+  },
+  {
+   "slug": "tones",
+   "title": "Tones"
+  },
+  {
+   "slug": "initials",
+   "title": "Initials"
+  },
+  {
+   "slug": "finals",
+   "title": "Finals"
+  },
+  {
+   "slug": "spelling",
+   "title": "Spelling rules"
+  },
+  {
+   "slug": "tricky-pairs",
+   "title": "Tricky pairs"
+  },
+  {
+   "slug": "tone-changes",
+   "title": "Tone changes"
+  },
+  {
+   "slug": "practice",
+   "title": "Practice"
+  }
+ ],
+ "tones": [
+  {
+   "tone": 1,
+   "name": "1st tone",
+   "mark": "ā",
+   "contour": "high and flat",
+   "pinyin": "mā",
+   "zh": "妈"
+  },
+  {
+   "tone": 2,
+   "name": "2nd tone",
+   "mark": "á",
+   "contour": "rising",
+   "pinyin": "má",
+   "zh": null
+  },
+  {
+   "tone": 3,
+   "name": "3rd tone",
+   "mark": "ǎ",
+   "contour": "falling then rising (low)",
+   "pinyin": "mǎ",
+   "zh": null
+  },
+  {
+   "tone": 4,
+   "name": "4th tone",
+   "mark": "à",
+   "contour": "sharp falling",
+   "pinyin": "mà",
+   "zh": null
+  },
+  {
+   "tone": 0,
+   "name": "Neutral",
+   "mark": "a",
+   "contour": "light and short, no mark",
+   "pinyin": "ma",
+   "zh": "吗"
+  }
+ ],
+ "initials": [
+  {
+   "group": "Lips",
+   "note": "b / p differ by aspiration (a puff of air)",
+   "items": [
+    {
+     "sound": "b",
+     "example": {
+      "zh": "不",
+      "pinyin": "bù"
+     }
+    },
+    {
+     "sound": "p",
+     "example": {
+      "zh": "朋",
+      "pinyin": "péng"
+     }
+    },
+    {
+     "sound": "m",
+     "example": {
+      "zh": "妈",
+      "pinyin": "mā"
+     }
+    },
+    {
+     "sound": "f",
+     "example": null
+    }
+   ]
+  },
+  {
+   "group": "Tongue tip",
+   "note": "d / t are an aspiration pair",
+   "items": [
+    {
+     "sound": "d",
+     "example": {
+      "zh": "的",
+      "pinyin": "de"
+     }
+    },
+    {
+     "sound": "t",
+     "example": null
+    },
+    {
+     "sound": "n",
+     "example": {
+      "zh": "女",
+      "pinyin": "nǚ"
+     }
+    },
+    {
+     "sound": "l",
+     "example": {
+      "zh": "里",
+      "pinyin": "lǐ"
+     }
+    }
+   ]
+  },
+  {
+   "group": "Back of tongue",
+   "note": "g / k are an aspiration pair",
+   "items": [
+    {
+     "sound": "g",
+     "example": {
+      "zh": "个",
+      "pinyin": "gè"
+     }
+    },
+    {
+     "sound": "k",
+     "example": {
+      "zh": "客",
+      "pinyin": "kè"
+     }
+    },
+    {
+     "sound": "h",
+     "example": {
+      "zh": "好",
+      "pinyin": "hǎo"
+     }
+    }
+   ]
+  },
+  {
+   "group": "Tongue blade (palatal)",
+   "note": "Only with i- or ü-type finals",
+   "items": [
+    {
+     "sound": "j",
+     "example": {
+      "zh": "几",
+      "pinyin": "jǐ"
+     }
+    },
+    {
+     "sound": "q",
+     "example": {
+      "zh": "去",
+      "pinyin": "qù"
+     }
+    },
+    {
+     "sound": "x",
+     "example": {
+      "zh": "谢",
+      "pinyin": "xiè"
+     }
+    }
+   ]
+  },
+  {
+   "group": "Curled tongue (retroflex)",
+   "note": "The tongue tip curls back",
+   "items": [
+    {
+     "sound": "zh",
+     "example": {
+      "zh": "这",
+      "pinyin": "zhè"
+     }
+    },
+    {
+     "sound": "ch",
+     "example": {
+      "zh": "吃",
+      "pinyin": "chī"
+     }
+    },
+    {
+     "sound": "sh",
+     "example": {
+      "zh": "是",
+      "pinyin": "shì"
+     }
+    },
+    {
+     "sound": "r",
+     "example": {
+      "zh": "人",
+      "pinyin": "rén"
+     }
+    }
+   ]
+  },
+  {
+   "group": "Flat tongue tip",
+   "note": "Tongue tip behind the upper teeth",
+   "items": [
+    {
+     "sound": "z",
+     "example": {
+      "zh": "在",
+      "pinyin": "zài"
+     }
+    },
+    {
+     "sound": "c",
+     "example": {
+      "zh": "菜",
+      "pinyin": "cài"
+     }
+    },
+    {
+     "sound": "s",
+     "example": {
+      "zh": "岁",
+      "pinyin": "suì"
+     }
+    }
+   ]
+  },
+  {
+   "group": "Glides",
+   "note": "Spelling replacements for i / u / ü at the start of a syllable",
+   "items": [
+    {
+     "sound": "y",
+     "example": {
+      "zh": "一",
+      "pinyin": "yī"
+     }
+    },
+    {
+     "sound": "w",
+     "example": null
+    }
+   ]
+  }
+ ],
+ "finals": [
+  {
+   "group": "Simple",
+   "items": [
+    {
+     "sound": "a",
+     "example": {
+      "zh": "妈",
+      "pinyin": "mā"
+     }
+    },
+    {
+     "sound": "o",
+     "example": null
+    },
+    {
+     "sound": "e",
+     "example": {
+      "zh": "热",
+      "pinyin": "rè"
+     }
+    },
+    {
+     "sound": "i",
+     "example": {
+      "zh": "几",
+      "pinyin": "jǐ"
+     }
+    },
+    {
+     "sound": "u",
+     "example": {
+      "zh": "不",
+      "pinyin": "bù"
+     }
+    },
+    {
+     "sound": "ü",
+     "example": {
+      "zh": "女",
+      "pinyin": "nǚ"
+     }
+    }
+   ]
+  },
+  {
+   "group": "Compound",
+   "items": [
+    {
+     "sound": "ai",
+     "example": {
+      "zh": "在",
+      "pinyin": "zài"
+     }
+    },
+    {
+     "sound": "ei",
+     "example": null
+    },
+    {
+     "sound": "ao",
+     "example": {
+      "zh": "好",
+      "pinyin": "hǎo"
+     }
+    },
+    {
+     "sound": "ou",
+     "example": null
+    }
+   ]
+  },
+  {
+   "group": "Nasal",
+   "items": [
+    {
+     "sound": "an",
+     "example": {
+      "zh": "安",
+      "pinyin": "ān"
+     }
+    },
+    {
+     "sound": "en",
+     "example": {
+      "zh": "们",
+      "pinyin": "men"
+     }
+    },
+    {
+     "sound": "ang",
+     "example": null
+    },
+    {
+     "sound": "eng",
+     "example": {
+      "zh": "朋",
+      "pinyin": "péng"
+     }
+    },
+    {
+     "sound": "ong",
+     "example": null
+    }
+   ]
+  },
+  {
+   "group": "i-group",
+   "items": [
+    {
+     "sound": "ia",
+     "example": {
+      "zh": "家",
+      "pinyin": "jiā"
+     }
+    },
+    {
+     "sound": "ie",
+     "example": {
+      "zh": "谢",
+      "pinyin": "xiè"
+     }
+    },
+    {
+     "sound": "iao",
+     "example": null
+    },
+    {
+     "sound": "iu",
+     "example": {
+      "zh": null,
+      "pinyin": "liú"
+     }
+    },
+    {
+     "sound": "ian",
+     "example": {
+      "zh": "天",
+      "pinyin": "tiān"
+     }
+    },
+    {
+     "sound": "in",
+     "example": null
+    },
+    {
+     "sound": "iang",
+     "example": {
+      "zh": "想",
+      "pinyin": "xiǎng"
+     }
+    },
+    {
+     "sound": "ing",
+     "example": {
+      "zh": "兴",
+      "pinyin": "xìng"
+     }
+    },
+    {
+     "sound": "iong",
+     "example": null
+    }
+   ]
+  },
+  {
+   "group": "u-group",
+   "items": [
+    {
+     "sound": "ua",
+     "example": null
+    },
+    {
+     "sound": "uo",
+     "example": null
+    },
+    {
+     "sound": "uai",
+     "example": null
+    },
+    {
+     "sound": "ui",
+     "example": {
+      "zh": "岁",
+      "pinyin": "suì"
+     }
+    },
+    {
+     "sound": "uan",
+     "example": null
+    },
+    {
+     "sound": "un",
+     "example": {
+      "zh": null,
+      "pinyin": "kūn"
+     }
+    },
+    {
+     "sound": "uang",
+     "example": null
+    },
+    {
+     "sound": "ueng",
+     "example": null
+    }
+   ]
+  },
+  {
+   "group": "ü-group",
+   "items": [
+    {
+     "sound": "üe",
+     "example": {
+      "zh": null,
+      "pinyin": "yuè"
+     }
+    },
+    {
+     "sound": "üan",
+     "example": null
+    },
+    {
+     "sound": "ün",
+     "example": {
+      "zh": null,
+      "pinyin": "yún"
+     }
+    }
+   ]
+  },
+  {
+   "group": "er (on its own)",
+   "items": [
+    {
+     "sound": "er",
+     "example": {
+      "zh": "儿",
+      "pinyin": "ér"
+     }
+    }
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "title": "y and w replace i, u, ü at the start",
+   "text": "i → yi, in → yin, ing → ying, u → wu, ü → yu, üe → yue, üan → yuan, ün → yun.",
+   "examples": [
+    "yi",
+    "wu",
+    "yu"
+   ]
+  },
+  {
+   "title": "ü loses its dots after j, q, x, y",
+   "text": "ju, qu, xu, yu are really jü, qü, xü, yü. After n and l the dots stay.",
+   "examples": [
+    "qù 去",
+    "nǚ 女",
+    "lǜ"
+   ]
+  },
+  {
+   "title": "Shortened finals",
+   "text": "iou is written iu, uei is written ui, uen is written un.",
+   "examples": [
+    "liú",
+    "duì",
+    "kūn"
+   ]
+  },
+  {
+   "title": "Apostrophe",
+   "text": "It separates syllables that could merge into one.",
+   "examples": [
+    "Xī'ān 西安"
+   ]
+  },
+  {
+   "title": "Special i",
+   "text": "After zh, ch, sh, r, z, c, s the letter i is a buzzed sound, not the vowel in 你.",
+   "examples": [
+    "shì 是",
+    "chī 吃",
+    "zì 字"
+   ]
+  },
+  {
+   "title": "Neutral tone has no mark",
+   "text": "Say it light and short.",
+   "examples": [
+    "ma 吗",
+    "me 么",
+    "de 的",
+    "men 们"
+   ]
+  },
+  {
+   "title": "Capitals and spacing",
+   "text": "Pinyin is written word by word, not character by character.",
+   "examples": [
+    "xièxie"
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "title": "z vs c",
+   "differs": "Aspiration",
+   "cue": "z has no puff of air, c has a puff.",
+   "sides": [
+    {
+     "sound": "z",
+     "example": {
+      "zh": "在",
+      "pinyin": "zài"
+     }
+    },
+    {
+     "sound": "c",
+     "example": {
+      "zh": "菜",
+      "pinyin": "cài"
+     }
+    }
+   ]
+  },
+  {
+   "title": "zh vs ch",
+   "differs": "Aspiration",
+   "cue": "The same difference, with a curled tongue.",
+   "sides": [
+    {
+     "sound": "zh",
+     "example": {
+      "zh": "这",
+      "pinyin": "zhè"
+     }
+    },
+    {
+     "sound": "ch",
+     "example": {
+      "zh": "吃",
+      "pinyin": "chī"
+     }
+    }
+   ]
+  },
+  {
+   "title": "j vs q",
+   "differs": "Aspiration",
+   "cue": "The same difference, with the tongue blade.",
+   "sides": [
+    {
+     "sound": "j",
+     "example": {
+      "zh": "几",
+      "pinyin": "jǐ"
+     }
+    },
+    {
+     "sound": "q",
+     "example": {
+      "zh": "去",
+      "pinyin": "qù"
+     }
+    }
+   ]
+  },
+  {
+   "title": "z vs zh vs j",
+   "differs": "Tongue position",
+   "cue": "Flat tip, curled tip, flat blade.",
+   "sides": [
+    {
+     "sound": "z",
+     "example": {
+      "zh": "在",
+      "pinyin": "zài"
+     }
+    },
+    {
+     "sound": "zh",
+     "example": {
+      "zh": "这",
+      "pinyin": "zhè"
+     }
+    },
+    {
+     "sound": "j",
+     "example": {
+      "zh": "家",
+      "pinyin": "jiā"
+     }
+    }
+   ]
+  },
+  {
+   "title": "s vs sh vs x",
+   "differs": "Tongue position",
+   "cue": "Flat tip, curled tip, flat blade.",
+   "sides": [
+    {
+     "sound": "s",
+     "example": {
+      "zh": "岁",
+      "pinyin": "suì"
+     }
+    },
+    {
+     "sound": "sh",
+     "example": {
+      "zh": "是",
+      "pinyin": "shì"
+     }
+    },
+    {
+     "sound": "x",
+     "example": {
+      "zh": "谢",
+      "pinyin": "xiè"
+     }
+    }
+   ]
+  },
+  {
+   "title": "c vs ch vs q",
+   "differs": "Tongue position (all three have a puff of air)",
+   "cue": "Flat tip, curled tip, flat blade.",
+   "sides": [
+    {
+     "sound": "c",
+     "example": {
+      "zh": "菜",
+      "pinyin": "cài"
+     }
+    },
+    {
+     "sound": "ch",
+     "example": {
+      "zh": "吃",
+      "pinyin": "chī"
+     }
+    },
+    {
+     "sound": "q",
+     "example": {
+      "zh": "去",
+      "pinyin": "qù"
+     }
+    }
+   ]
+  },
+  {
+   "title": "r",
+   "differs": "Not like English r",
+   "cue": "Curl the tongue without letting it touch.",
+   "sides": [
+    {
+     "sound": "r",
+     "example": {
+      "zh": "人",
+      "pinyin": "rén"
+     }
+    },
+    {
+     "sound": "r",
+     "example": {
+      "zh": "热",
+      "pinyin": "rè"
+     }
+    }
+   ]
+  },
+  {
+   "title": "b vs p",
+   "differs": "Aspiration",
+   "cue": "Hold a paper in front of your lips: it moves for p.",
+   "sides": [
+    {
+     "sound": "b",
+     "example": {
+      "zh": "不",
+      "pinyin": "bù"
+     }
+    },
+    {
+     "sound": "p",
+     "example": {
+      "zh": "朋",
+      "pinyin": "péng"
+     }
+    }
+   ]
+  },
+  {
+   "title": "n vs l",
+   "differs": "Where the air goes",
+   "cue": "n goes through the nose, l around the side of the tongue.",
+   "sides": [
+    {
+     "sound": "n",
+     "example": {
+      "zh": "女",
+      "pinyin": "nǚ"
+     }
+    },
+    {
+     "sound": "l",
+     "example": {
+      "zh": "里",
+      "pinyin": "lǐ"
+     }
+    }
+   ]
+  },
+  {
+   "title": "-n vs -ng",
+   "differs": "Final nasal",
+   "cue": "-n ends with the tongue tip up, -ng with the back of the tongue.",
+   "sides": [
+    {
+     "sound": "-n",
+     "example": {
+      "zh": "们",
+      "pinyin": "men"
+     }
+    },
+    {
+     "sound": "-ng",
+     "example": {
+      "zh": "想",
+      "pinyin": "xiǎng"
+     }
+    }
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "title": "Third tone + third tone",
+   "text": "The first one is said as a second tone. The written form does not change.",
+   "examples": [
+    {
+     "zh": "你好",
+     "written": "nǐ hǎo",
+     "spoken": "ní hǎo"
+    }
+   ]
+  },
+  {
+   "title": "不",
+   "text": "bù, but bú before a fourth tone.",
+   "examples": [
+    {
+     "zh": "不是",
+     "written": "bù shì",
+     "spoken": "bú shì"
+    },
+    {
+     "zh": "不客气",
+     "written": "bù kèqi",
+     "spoken": "bú kèqi"
+    }
+   ]
+  },
+  {
+   "title": "一",
+   "text": "yī alone, yí before a fourth tone, yì before tones 1–3.",
+   "examples": [
+    {
+     "zh": "一个",
+     "written": "yī gè",
+     "spoken": "yí gè"
+    },
+    {
+     "zh": "一天",
+     "written": "yī tiān",
+     "spoken": "yì tiān"
+    }
+   ]
+  }
+ ]
+}

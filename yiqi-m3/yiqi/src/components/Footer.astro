@@ -1,0 +1,17 @@
+---
+import DownloadButton from './DownloadButton.astro';
+---
+<footer class="band-sky">
+  <div class="wrap inner">
+    <p>Based on the HSK1 workbook by <strong>@le.20.30</strong></p>
+    <DownloadButton variant="outline" />
+    <nav aria-label="Footer"><a href="/start-here">Start Here</a><a href="/hsk1">HSK 1</a><a href="/characters">Characters</a></nav>
+  </div>
+</footer>
+<style>
+  .inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s4); padding-block: var(--s6); }
+  p { margin: 0; }
+  footer { border-block-start: 1px solid var(--roof); }
+  nav { display: flex; gap: var(--s4); }
+  nav a { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--ink); }
+</style>

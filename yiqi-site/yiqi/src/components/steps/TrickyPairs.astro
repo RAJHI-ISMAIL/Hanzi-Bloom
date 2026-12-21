@@ -1,0 +1,19 @@
+---
+import data from '../../data/pinyin.json';
+import Example from '../Example.astro';
+---
+<section class="box">
+  <h2>A rule that helps you predict spelling</h2>
+  <p>j, q, x are never followed by a, o, e or u-type finals. (In ju, qu, xu the “u” is really ü.)</p>
+  <p>z, c, s, zh, ch, sh, g, k, h are never followed by i-type or ü-type finals. (The buzzed “i” in zi or shi is a different sound.)</p>
+</section>
+{data.pairs.map((p) => (
+  <section class="box">
+    <h2>{p.title}</h2>
+    <p class="differs"><strong>What differs: {p.differs}.</strong> {p.cue}</p>
+    <div class="row">
+      {p.sides.map((s) => <div class="center"><span class="sound">{s.sound}</span><Example {...s.example} /></div>)}
+    </div>
+  </section>
+))}
+<p><a class="btn btn-primary" href="/start-here/practice">Which one did you hear?</a></p>

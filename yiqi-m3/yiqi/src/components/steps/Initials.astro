@@ -1,0 +1,16 @@
+---
+import data from '../../data/pinyin.json';
+import Example from '../Example.astro';
+---
+<p>There are 21 initials, plus the glides y and w. Play the example to hear each one inside a syllable.</p>
+{data.initials.map((g) => (
+  <section class="group">
+    <h2>{g.group}</h2>
+    <p>{g.note}</p>
+    <ul class="grid">
+      {g.items.map((i) => (
+        <li class="box center"><span class="sound">{i.sound}</span>{i.example ? <Example {...i.example} /> : <p class="todo">Example to come</p>}</li>
+      ))}
+    </ul>
+  </section>
+))}

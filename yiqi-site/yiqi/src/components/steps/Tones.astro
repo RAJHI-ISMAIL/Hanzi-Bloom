@@ -1,0 +1,23 @@
+---
+import data from '../../data/pinyin.json';
+import ToneIcon from '../ToneIcon.astro';
+import AudioButton from '../AudioButton.astro';
+---
+<p>The same syllable with a different tone is a different word. Each tone here has its own mark and shape.</p>
+<ul class="grid">
+  {data.tones.map((t) => (
+    <li class="box center">
+      <ToneIcon tone={t.tone} />
+      <h2>{t.name}</h2>
+      <span class="py big" lang="zh-Latn">{t.pinyin}</span>
+      <p>{t.contour}</p>
+      {t.zh ? <><span class="zh" lang="zh-Hans">{t.zh}</span><AudioButton say={t.zh} label={`${t.pinyin}, ${t.name}`} /></> : <p class="todo">Audio to come</p>}
+    </li>
+  ))}
+</ul>
+<h2>Where the mark goes</h2>
+<ol>
+  <li><strong>a</strong> or <strong>e</strong> takes the mark: <span class="py">hǎo</span>, <span class="py">xiè</span>.</li>
+  <li>In <strong>ou</strong>, it goes on the <strong>o</strong>.</li>
+  <li>Otherwise it goes on the last vowel: <span class="py">jiǔ</span>, <span class="py">duì</span>.</li>
+</ol>

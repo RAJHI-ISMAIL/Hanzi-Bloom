@@ -1,0 +1,21 @@
+---
+import data from '../../data/pinyin.json';
+import AudioButton from '../AudioButton.astro';
+---
+<p>Some tones change when you speak. Pinyin normally keeps the written tone.</p>
+{data.changes.map((c) => (
+  <section class="box">
+    <h2>{c.title}</h2>
+    <p>{c.text}</p>
+    <ul class="row plain">
+      {c.examples.map((e) => (
+        <li class="center">
+          <span class="zh" lang="zh-Hans">{e.zh}</span>
+          <span class="py" lang="zh-Latn">{e.written}</span>
+          <span class="badge">said {e.spoken}</span>
+          <AudioButton say={e.zh} label={`${e.zh}, said ${e.spoken}`} />
+        </li>
+      ))}
+    </ul>
+  </section>
+))}

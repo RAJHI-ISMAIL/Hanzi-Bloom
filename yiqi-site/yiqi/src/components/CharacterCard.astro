@@ -1,0 +1,19 @@
+---
+import type { Character } from '../lib/data';
+import { toneName } from '../lib/pinyin';
+import AudioButton from './AudioButton.astro';
+import Breakdown from './Breakdown.astro';
+interface Props { c: Character }
+const { c } = Astro.props;
+const s = c.syllables[0];
+---
+<li class="box center char-card">
+  <a href={`/characters/${c.char}`} class="open">
+    <span class="card-char" lang="zh-Hans">{c.char}</span>
+    <span class="py big" lang="zh-Latn">{c.readings.join(' / ')}</span>
+    {c.english ? <span>{c.english}</span> : <span class="todo">Meaning to come</span>}
+  </a>
+  <AudioButton say={c.char} label={`${s.pinyin}, ${toneName(s.tone)}`} />
+  <Breakdown syllable={s} />
+  <span class="todo">{c.strokes} strokes</span>
+</li>

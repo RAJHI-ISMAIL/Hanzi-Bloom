@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import LevelCard from '../components/LevelCard.astro';
+import levels from '../data/levels.json';
+const steps = [
+  ['听', 'Listen', 'Hear each syllable, word and character.'],
+  ['拼', 'Spell', 'See the initial, final and tone behind the pinyin.'],
+  ['写', 'Write', 'Follow the stroke order, then practise it yourself.'],
+];
+---
+<Base title="Learn Chinese from zero">
+  <section class="band band-sky">
+    <div class="wrap hero">
+      <h1 lang="zh-Hans" aria-label="一起加油">一起加油</h1>
+      <div>
+        <p class="promise">Learn Chinese from zero: hear it, spell it and write it, starting with HSK 1.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/start-here">Start here</a>
+          <DownloadButton variant="outline" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Course map</h2>
+      <div class="levels">{levels.map((l) => <LevelCard {...l} />)}</div>
+    </div>
+  </section>
+
+  <section class="band band-sky">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        {steps.map(([char, name, text]) => (
+          <li><span lang="zh-Hans" aria-hidden="true">{char}</span><h3>{name}</h3><p>{text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { display: grid; gap: var(--s5); justify-items: center; text-align: center; }
+  h1 { font-family: var(--font-zh-serif); font-size: clamp(3.25rem, 16vw, 4.5rem); margin: 0; }
+  .promise { font-size: 1.25rem; margin-inline: auto; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); }
+  .levels { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s4); }
+  .steps { display: grid; gap: var(--s4); padding: 0; margin: 0; list-style: none; }
+  .steps li { background: var(--card); border: 1px solid var(--stone); border-radius: 12px; padding: var(--s5); }
+  .steps span { display: block; font-size: 3.5rem; line-height: 1.2; }
+  .steps p { margin: 0; }
+  @media (min-width: 768px) {
+    .hero { grid-template-columns: auto 1fr; justify-items: start; align-items: center; text-align: start; gap: var(--s8); }
+    h1 { writing-mode: vertical-rl; font-size: var(--text-hero-char); line-height: 1; letter-spacing: .05em; }
+    .promise { margin-inline: 0; }
+    .actions { justify-content: flex-start; }
+    .levels { grid-template-columns: repeat(5, 1fr); }
+    .steps { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

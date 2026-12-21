@@ -1,0 +1,29 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--text-body)/1.6 var(--font-body); }
+h1, h2, h3 { font-family: var(--font-heading); color: var(--ink-soft); line-height: 1.2; margin-block: 0 var(--s4); }
+h1 { font-size: var(--text-h1); }
+p { max-inline-size: 68ch; margin-block: 0 var(--s4); }
+a { color: var(--seal); }
+:lang(zh-Hans) { font-family: var(--font-zh-serif); }
+:focus-visible { outline: 3px solid var(--blossom-deep); outline-offset: 2px; }
+.wrap { max-inline-size: 1080px; margin-inline: auto; padding-inline: var(--s4); }
+.band { padding-block: var(--s7); }
+.band-sky { background: var(--sky); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  min-block-size: 44px; padding-inline: var(--s5); border-radius: 999px; border: 2px solid var(--seal);
+  font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color .2s ease-out;
+}
+.btn-primary { background: var(--seal); color: var(--on-seal); }
+.btn-primary:hover { background: var(--seal-dark); border-color: var(--seal-dark); }
+.btn-outline { background: transparent; color: var(--seal); }
+.btn-outline:hover { background: var(--seal-soft); color: var(--seal-dark); }
+.skip { position: absolute; inset-inline-start: -999px; }
+.skip:focus { inset-inline-start: var(--s2); inset-block-start: var(--s2); z-index: 20; background: var(--card); padding: var(--s2) var(--s4); }
+/* --seal is 4.34:1 on --sky (below AA), so text on sky uses --seal-dark. */
+.band-sky .btn-outline { color: var(--seal-dark); border-color: var(--seal-dark); }
+.band-sky h1 { color: var(--seal-dark); }
+[hidden] { display: none !important; }
+button.btn { font: 700 1rem var(--font-body); cursor: pointer; }
+button.btn-primary { background: var(--seal); }
+button.btn-outline { background: transparent; }

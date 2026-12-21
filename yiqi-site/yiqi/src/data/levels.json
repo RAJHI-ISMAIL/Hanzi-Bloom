@@ -1,0 +1,8 @@
+[
+  { "id": "hsk1", "title": "HSK 1", "status": "open", "description": "New HSK Course 1", "lessons": 15, "characters": 248 },
+  { "id": "hsk2", "title": "HSK 2", "status": "locked", "description": "Coming soon" },
+  { "id": "hsk3", "title": "HSK 3", "status": "locked", "description": "Coming soon" },
+  { "id": "hsk4", "title": "HSK 4", "status": "locked", "description": "Coming soon" },
+  { "id": "hsk5", "title": "HSK 5", "status": "locked", "description": "Coming soon" },
+  { "id": "hsk6", "title": "HSK 6", "status": "locked", "description": "Coming soon" }
+]

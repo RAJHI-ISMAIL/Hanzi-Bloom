@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import HskDashboard from '../../components/HskDashboard.astro';
+import '../../styles/pinyin.css';
+
+export function getStaticPaths() {
+  const levels = [
+    {
+      n: 1,
+      title: 'HSK 1',
+      tier: 'Beginner Level',
+      open: true,
+      description: 'Start from zero with 15 structured lessons, 257 essential characters, everyday phrases, and guided writing practice.',
+      targetWords: '150–300 core words',
+      focus: 'Foundations, greetings, numbers, dates & daily life',
+    },
+    {
+      n: 2,
+      title: 'HSK 2',
+      tier: 'Elementary Level',
+      open: false,
+      description: 'Expand into everyday conversations, comparisons, past actions, and basic travel expressions.',
+      targetWords: '~300 cumulative words',
+      focus: 'Daily routines, comparisons, shopping & directions',
+    },
+    {
+      n: 3,
+      title: 'HSK 3',
+      tier: 'Lower-Intermediate Level',
+      open: false,
+      description: 'Build fluency for work, study, and multi-clause sentences with richer grammar patterns.',
+      targetWords: '~600 cumulative words',
+      focus: 'School, work, opinions & connected sentences',
+    },
+    {
+      n: 4,
+      title: 'HSK 4',
+      tier: 'Intermediate Level',
+      open: false,
+      description: 'Discuss abstract topics, news, culture, and express nuanced viewpoints naturally.',
+      targetWords: '~1,200 cumulative words',
+      focus: 'Media, culture, workplace & formal expressions',
+    },
+    {
+      n: 5,
+      title: 'HSK 5',
+      tier: 'Upper-Intermediate Level',
+      open: false,
+      description: 'Read Mandarin articles and literature, and communicate comfortably across formal and informal contexts.',
+      targetWords: '~2,500 cumulative words',
+      focus: 'Essays, idioms (成语), society & fluent reading',
+    },
+  ];
+  return levels.map((meta) => ({ params: { level: String(meta.n) }, props: { meta } }));
+}
+
+const { meta } = Astro.props;
+---
+<Base title={`${meta.title} · ${meta.tier}`} description={meta.description}>
+  <HskDashboard meta={meta} />
+</Base>

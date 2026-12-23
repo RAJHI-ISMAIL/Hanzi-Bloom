@@ -1,0 +1,413 @@
+---
+import DownloadButton from './DownloadButton.astro';
+import AudioButton from './AudioButton.astro';
+import HskSubnav from './HskSubnav.astro';
+import NumbersAndCounting from './NumbersAndCounting.astro';
+import { characters, lessons } from '../lib/data';
+import { toneName } from '../lib/pinyin';
+import phrases from '../data/phrases.json';
+
+interface LevelMeta {
+  n: number;
+  title: string;
+  tier: string;
+  open: boolean;
+  description: string;
+  targetWords: string;
+  focus: string;
+}
+
+interface Props {
+  meta: LevelMeta;
+}
+
+const { meta } = Astro.props;
+const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const totalPhrases = phrases.groups.reduce((s, g) => s + g.items.length, 0) + phrases.months.length + phrases.days.length;
+---
+<section class="band band-sky level-hero" id="overview">
+  <div class="wrap">
+    <div class="title-row">
+      <div>
+        <span class="tier-badge">{meta.tier}</span>
+        <h1>{meta.title}</h1>
+      </div>
+      {meta.open && <DownloadButton variant="outline" />}
+    </div>
+    <p class="hero-desc">{meta.description}</p>
+
+    {meta.open ? (
+      <div class="progress-card" id="hsk1-progress">
+        <div class="prog-top">
+          <strong>Learning progress</strong>
+          <span id="prog-text">0 / {lessons.length} lessons completed</span>
+        </div>
+        <div class="prog-track" aria-hidden="true">
+          <div class="prog-fill" id="prog-fill" style="width: 0%"></div>
+        </div>
+      </div>
+    ) : (
+      <div class="coming-banner">
+        <strong>Coming soon</strong> — {meta.targetWords} · {meta.focus}
+      </div>
+    )}
+  </div>
+</section>
+
+<HskSubnav level={meta.n} active="overview" />
+
+<div class="wrap band env-body">
+  <p id="audio-status" role="status"></p>
+
+  {meta.open ? (
+    <>
+      <div class="overview-stats">
+        <a class="stat-card" href="#characters">
+          <span class="stat-zh" lang="zh-Hans">汉字</span>
+          <strong>{characters.length} Characters</strong>
+          <span>Stroke order, pinyin &amp; audio</span>
+        </a>
+        <a class="stat-card" href="#phrases">
+          <span class="stat-zh" lang="zh-Hans">短语</span>
+          <strong>{totalPhrases}+ Phrases</strong>
+          <span>Everyday sentences, months &amp; days</span>
+        </a>
+        <a class="stat-card" href="#vocabulary">
+          <span class="stat-zh" lang="zh-Hans">词汇</span>
+          <strong>15 Lessons Vocab</strong>
+          <span>Organized by lesson with meanings</span>
+        </a>
+        <a class="stat-card" href="#lessons">
+          <span class="stat-zh" lang="zh-Hans">课程</span>
+          <strong>{lessons.length} Guided Lessons</strong>
+          <span>Cards, stroke player &amp; mini quizzes</span>
+        </a>
+      </div>
+
+      <!-- Section A: Characters -->
+      <section class="hsk-sec" id="characters" aria-labelledby="sec-chars">
+        <div class="sec-head">
+          <div>
+            <span class="sec-zh" lang="zh-Hans">汉字</span>
+            <h2 id="sec-chars">Characters</h2>
+          </div>
+          <p class="sec-note">Tap any character for animated stroke order and writing practice.</p>
+        </div>
+
+        <div class="filters">
+          <label>Search <input type="search" id="char-q" placeholder="好, hao or meaning" /></label>
+          <label>
+            Lesson
+            <select id="char-lesson">
+              <option value="">All</option>
+              {lessons.map((l) => <option value={l.n}>Lesson {l.n}</option>)}
+            </select>
+          </label>
+        </div>
+        <p id="char-count" class="todo" role="status">{characters.length} characters</p>
+
+        <ul class="grid char-grid">
+          {characters.map((c) => (
+            <li
+              class="box char-tile"
+              data-char-search={[c.char, ...c.readings, ...c.readings.map(plain), c.english ?? ''].join(' ').toLowerCase()}
+              data-char-lesson={c.lesson ?? ''}
+            >
+              <a class="tile-main" href={`/characters/${c.char}`}>
+                <span class="zh" lang="zh-Hans">{c.char}</span>
+                <span class="py" lang="zh-Latn">{c.readings.join(' / ')}</span>
+                <span class="tile-eng">{c.english}</span>
+                <span class="todo">{c.strokes} strokes</span>
+              </a>
+              <AudioButton say={c.char} label={`${c.char}, ${c.readings[0]}, ${toneName(c.syllables[0].tone)}`} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Section B: Phrases -->
+      <section class="hsk-sec" id="phrases" aria-labelledby="sec-phrases">
+        <div class="sec-head">
+          <div>
+            <span class="sec-zh" lang="zh-Hans">短语</span>
+            <h2 id="sec-phrases">Phrases</h2>
+          </div>
+          <p class="sec-note">Natural Mandarin phrases, months, days of the week, and counting 1–100.</p>
+        </div>
+
+        {phrases.groups.map((g) => (
+          <div class="sub-group">
+            <h3>{g.title}</h3>
+            <ul class="grid phrase-grid">
+              {g.items.map((item) => (
+                <li class="box phrase-card">
+                  <div class="phrase-text">
+                    <span class="zh phrase-zh" lang="zh-Hans">{item.zh}</span>
+                    <span class="py" lang="zh-Latn">{item.pinyin}</span>
+                    <span>{item.english}</span>
+                  </div>
+                  <AudioButton say={item.zh} label={`${item.zh}, ${item.pinyin}`} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        <div class="sub-group">
+          <h3>Days of the week &amp; Months</h3>
+          <ul class="grid phrase-grid">
+            {phrases.days.map((d) => (
+              <li class="box phrase-card">
+                <div class="phrase-text">
+                  <span class="zh phrase-zh" lang="zh-Hans">{d.zh}</span>
+                  <span class="py" lang="zh-Latn">{d.pinyin}</span>
+                  <span>{d.english}</span>
+                </div>
+                <AudioButton say={d.zh} label={`${d.zh}, ${d.pinyin}`} />
+              </li>
+            ))}
+            {phrases.months.map((m) => (
+              <li class="box phrase-card">
+                <div class="phrase-text">
+                  <span class="zh phrase-zh" lang="zh-Hans">{m.zh}</span>
+                  <span class="py" lang="zh-Latn">{m.pinyin}</span>
+                  <span>{m.english}</span>
+                </div>
+                <AudioButton say={m.zh} label={`${m.zh}, ${m.pinyin}`} />
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <NumbersAndCounting />
+      </section>
+
+      <!-- Section C: Vocabulary by Lesson -->
+      <section class="hsk-sec" id="vocabulary" aria-labelledby="sec-vocab">
+        <div class="sec-head">
+          <div>
+            <span class="sec-zh" lang="zh-Hans">词汇</span>
+            <h2 id="sec-vocab">Vocabulary</h2>
+          </div>
+          <p class="sec-note">HSK 1 vocabulary organized by lesson with pinyin, meaning, and audio.</p>
+        </div>
+
+        <div class="vocab-lessons">
+          {lessons.map((l) => (
+            <details class="box vocab-group" open={l.n === 1}>
+              <summary class="vocab-summary">
+                <strong>Lesson {l.n}</strong>
+                <span class="todo">{l.characters.length} items</span>
+              </summary>
+              <ul class="vocab-list">
+                {l.characters.map((c) => (
+                  <li class="vocab-row">
+                    <a class="vocab-zh" href={`/characters/${c.char}`} lang="zh-Hans">{c.char}</a>
+                    <div class="vocab-info">
+                      <span class="py" lang="zh-Latn">{c.readings.join(' / ')}</span>
+                      <span>{c.english}</span>
+                      {c.notes && <small class="todo">{c.notes}</small>}
+                    </div>
+                    <AudioButton say={c.char} label={`${c.char}, ${c.readings[0]}`} />
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <!-- Section D: Lessons -->
+      <section class="hsk-sec" id="lessons" aria-labelledby="sec-lessons">
+        <div class="sec-head">
+          <div>
+            <span class="sec-zh" lang="zh-Hans">课程</span>
+            <h2 id="sec-lessons">Lessons</h2>
+          </div>
+          <p class="sec-note">Follow lessons 1 to 15 in order. New to pinyin? <a href="/start-here">Start here</a> first.</p>
+        </div>
+
+        <ul class="grid lessons-grid">
+          {lessons.map((l) => (
+            <li>
+              <a class="box center lesson-link" href={`/hsk1/${l.n}`} data-lesson={l.n}>
+                <span class="sound">{l.n}</span>
+                <strong>Lesson {l.n}</strong>
+                <span class="todo">{l.characters.length} characters</span>
+                <span class="done" hidden>✓ Completed</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div class="reset-row">
+          <button type="button" class="btn btn-outline" id="reset">Reset progress</button>
+          <p id="reset-status" role="status"></p>
+        </div>
+      </section>
+    </>
+  ) : (
+    <div class="placeholder-stack">
+      <section class="hsk-sec" id="characters">
+        <span class="sec-zh" lang="zh-Hans">汉字</span>
+        <h2>Characters</h2>
+        <p class="box placeholder-box">{meta.title} character lessons and stroke practice are currently in preparation ({meta.targetWords}).</p>
+      </section>
+      <section class="hsk-sec" id="phrases">
+        <span class="sec-zh" lang="zh-Hans">短语</span>
+        <h2>Phrases</h2>
+        <p class="box placeholder-box">{meta.title} conversational phrases and usage examples will appear here.</p>
+      </section>
+      <section class="hsk-sec" id="vocabulary">
+        <span class="sec-zh" lang="zh-Hans">词汇</span>
+        <h2>Vocabulary</h2>
+        <p class="box placeholder-box">Structured {meta.title} vocabulary lists with audio and pinyin are coming soon.</p>
+      </section>
+      <section class="hsk-sec" id="lessons">
+        <span class="sec-zh" lang="zh-Hans">课程</span>
+        <h2>Lessons</h2>
+        <div class="box placeholder-box">
+          <p>{meta.title} guided lessons are locked while we complete this level. Start with HSK 1 in the meantime.</p>
+          <a class="btn btn-primary" href="/hsk/1">Go to HSK 1</a>
+        </div>
+      </section>
+    </div>
+  )}
+</div>
+
+{meta.open && (
+  <script>
+    import { read, reset } from '../lib/progress';
+
+    const q = document.getElementById('char-q') as HTMLInputElement | null;
+    const lessonSel = document.getElementById('char-lesson') as HTMLSelectElement | null;
+    const tiles = [...document.querySelectorAll<HTMLElement>('[data-char-search]')];
+
+    function filterChars() {
+      if (!q || !lessonSel) return;
+      const text = q.value.trim().toLowerCase();
+      let n = 0;
+      for (const li of tiles) {
+        li.hidden = !li.dataset.charSearch!.includes(text) || (!!lessonSel.value && li.dataset.charLesson !== lessonSel.value);
+        if (!li.hidden) n++;
+      }
+      const countEl = document.getElementById('char-count');
+      if (countEl) countEl.textContent = n ? `${n} characters` : 'No characters match.';
+    }
+    q?.addEventListener('input', filterChars);
+    lessonSel?.addEventListener('change', filterChars);
+
+    function paintProgress() {
+      const done = read().done;
+      document.querySelectorAll<HTMLElement>('[data-lesson]').forEach((a) => {
+        const badge = a.querySelector<HTMLElement>('.done');
+        if (badge) badge.hidden = !done.includes(Number(a.dataset.lesson));
+      });
+      const progText = document.getElementById('prog-text');
+      const progFill = document.getElementById('prog-fill');
+      if (progText) progText.textContent = `${done.length} / 15 lessons completed`;
+      if (progFill) progFill.style.width = `${Math.round((done.length / 15) * 100)}%`;
+    }
+    paintProgress();
+
+    document.getElementById('reset')?.addEventListener('click', () => {
+      if (!confirm('Erase your saved progress on this device?')) return;
+      reset();
+      paintProgress();
+      const rs = document.getElementById('reset-status');
+      if (rs) rs.textContent = 'Progress erased.';
+    });
+  </script>
+)}
+
+<style>
+  .level-hero { padding-block: var(--s6); }
+  .tier-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--roof);
+    margin-block-end: var(--s1);
+  }
+  .hero-desc { margin-block-end: var(--s4); font-size: 1.1rem; }
+  .progress-card {
+    background: var(--card);
+    border: 1px solid var(--stone);
+    border-radius: 12px;
+    padding: var(--s4);
+    max-inline-size: 32rem;
+    display: grid;
+    gap: var(--s2);
+  }
+  .prog-top { display: flex; justify-content: space-between; gap: var(--s3); font-size: var(--text-small); }
+  .prog-track { block-size: 8px; border-radius: 999px; background: var(--blossom); overflow: hidden; }
+  .prog-fill { block-size: 100%; background: var(--seal); transition: width 0.25s ease; }
+  .coming-banner {
+    display: inline-block;
+    background: var(--card);
+    border: 1px solid var(--stone);
+    border-radius: 10px;
+    padding: var(--s3) var(--s4);
+    font-size: var(--text-small);
+  }
+
+  .env-body { display: grid; gap: var(--s7); }
+  .overview-stats { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--stone);
+    border-radius: 12px;
+    padding: var(--s4);
+    text-decoration: none;
+    color: inherit;
+    display: grid;
+    gap: 4px;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+  .stat-card:hover { border-color: var(--seal); transform: translateY(-2px); }
+  .stat-zh { font-family: var(--font-zh-serif); font-size: 1.35rem; font-weight: 700; color: var(--seal); }
+  .stat-card span:last-child { font-size: var(--text-small); color: var(--ink-muted); }
+
+  .hsk-sec { scroll-margin-top: 128px; display: grid; gap: var(--s4); }
+  .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2); border-block-end: 1px solid var(--stone); padding-block-end: var(--s2); }
+  .sec-zh { font-family: var(--font-zh-serif); font-size: 1rem; font-weight: 700; color: var(--roof); margin-inline-end: var(--s2); }
+  .sec-head h2 { display: inline; margin: 0; }
+  .sec-note { margin: 0; font-size: var(--text-small); color: var(--ink-muted); }
+
+  .char-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 560px) { .char-grid { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); } }
+  .char-tile { display: flex; flex-direction: column; align-items: center; gap: var(--s2); text-align: center; }
+  .tile-main { display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: inherit; }
+  .tile-eng { font-size: 0.9rem; color: var(--ink-soft); }
+
+  .sub-group { display: grid; gap: var(--s3); }
+  .sub-group h3 { margin: var(--s2) 0 0; }
+  .phrase-grid { grid-template-columns: 1fr; }
+  @media (min-width: 560px) { .phrase-grid { grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); } }
+  .phrase-card { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+  .phrase-text { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
+  .phrase-zh { font-size: 1.65rem; line-height: 1.3; }
+
+  .vocab-lessons { display: grid; gap: var(--s3); }
+  .vocab-group { padding: 0; overflow: hidden; }
+  .vocab-summary {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--s3) var(--s4); cursor: pointer; list-style: none;
+  }
+  .vocab-summary::-webkit-details-marker { display: none; }
+  .vocab-list { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--stone); }
+  .vocab-row {
+    display: grid; grid-template-columns: 3.5rem 1fr auto; align-items: center; gap: var(--s3);
+    padding: var(--s3) var(--s4); border-block-end: 1px solid var(--stone);
+  }
+  .vocab-row:last-child { border-block-end: 0; }
+  .vocab-zh { font-size: 2rem; line-height: 1.1; text-decoration: none; color: var(--ink); text-align: center; }
+  .vocab-info { display: flex; flex-direction: column; gap: 2px; }
+
+  .lessons-grid { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+  .reset-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-block-start: var(--s2); }
+  .placeholder-stack { display: grid; gap: var(--s6); }
+  .placeholder-box { color: var(--ink-soft); }
+</style>

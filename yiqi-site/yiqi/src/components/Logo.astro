@@ -1,4 +1,12 @@
-<span class="logo" lang="zh-Hans">一起加油</span>
+<span class="logo">
+  <span class="logo-zh" lang="zh-Hans">一起加油</span>
+  <span class="logo-en">Hanzi Bloom</span>
+</span>
 <style>
-  .logo { color: var(--seal); font-weight: 700; font-size: 1.375rem; white-space: nowrap; }
+  .logo { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+  .logo-zh { color: var(--seal); font-weight: 700; font-size: clamp(1.05rem, 4vw, 1.375rem); }
+  .logo-en { color: var(--ink-soft); font-family: var(--font-heading); font-weight: 700; font-size: clamp(0.875rem, 3.2vw, 1.05rem); }
+  @media (min-width: 480px) {
+    .logo { gap: var(--s2); }
+  }
 </style>

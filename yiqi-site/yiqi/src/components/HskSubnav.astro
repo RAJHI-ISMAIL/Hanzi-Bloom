@@ -1,0 +1,95 @@
+---
+interface Props {
+  level: number;
+  active?: 'overview' | 'characters' | 'phrases' | 'vocabulary' | 'lessons';
+}
+const { level, active = 'overview' } = Astro.props;
+const base = `/hsk/${level}`;
+const items = [
+  { id: 'overview', label: 'Overview', href: `${base}#overview` },
+  { id: 'characters', label: 'Characters', href: `${base}#characters` },
+  { id: 'phrases', label: 'Phrases', href: `${base}#phrases` },
+  { id: 'vocabulary', label: 'Vocabulary', href: `${base}#vocabulary` },
+  { id: 'lessons', label: 'Lessons', href: `${base}#lessons` },
+] as const;
+---
+<nav class="hsk-subnav" aria-label={`HSK ${level} sections`}>
+  <div class="wrap subnav-inner">
+    {items.map((item) => (
+      <a
+        href={item.href}
+        data-subnav={item.id}
+        aria-current={active === item.id ? 'true' : undefined}
+      >
+        {item.label}
+      </a>
+    ))}
+  </div>
+</nav>
+
+<script>
+  const nav = document.querySelector('.hsk-subnav');
+  if (nav) {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-subnav]')];
+    const setActive = (id: string) => {
+      links.forEach((a) => {
+        if (a.dataset.subnav === id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    links.forEach((a) => a.addEventListener('click', () => setActive(a.dataset.subnav!)));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setActive(e.target.id);
+        }
+      },
+      { rootMargin: '-25% 0px -65% 0px' }
+    );
+    links.forEach((a) => {
+      const sec = document.getElementById(a.dataset.subnav!);
+      if (sec) observer.observe(sec);
+    });
+  }
+</script>
+
+<style>
+  .hsk-subnav {
+    position: sticky;
+    inset-block-start: 65px;
+    z-index: 20;
+    background: rgba(253, 251, 247, 0.96);
+    border-block-end: 1px solid var(--stone);
+    backdrop-filter: blur(4px);
+  }
+  .subnav-inner {
+    display: flex;
+    gap: var(--s2);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-block: var(--s2);
+  }
+  .subnav-inner::-webkit-scrollbar { display: none; }
+  .subnav-inner a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 38px;
+    padding-inline: var(--s3);
+    border-radius: 999px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .subnav-inner a:hover {
+    background: var(--seal-soft);
+    color: var(--seal-dark);
+  }
+  .subnav-inner a[aria-current="true"] {
+    background: var(--seal);
+    color: var(--on-seal);
+  }
+</style>

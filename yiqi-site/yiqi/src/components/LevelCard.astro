@@ -15,7 +15,7 @@ const locked = status !== 'open';
   <div class="card open">
     <h3>{title}</h3>
     <p>{description}<br />{lessons} lessons · {characters} characters</p>
-    <a class="btn btn-primary" href={`/${id}`}>Start learning</a>
+    <a class="btn btn-primary" href={`/hsk/${id.replace('hsk', '')}`}>Start learning</a>
   </div>
 )}
 <style>

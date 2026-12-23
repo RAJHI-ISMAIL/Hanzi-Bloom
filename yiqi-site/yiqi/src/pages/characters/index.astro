@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AudioButton from '../../components/AudioButton.astro';
+import NumbersAndCounting from '../../components/NumbersAndCounting.astro';
 import { characters, isPreview } from '../../lib/data';
 import phrases from '../../data/phrases.json';
 import '../../styles/pinyin.css';
@@ -68,6 +69,8 @@ const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').
         ))}
       </ul>
     </section>
+
+    <NumbersAndCounting />
   </div>
 </Base>
 <script>

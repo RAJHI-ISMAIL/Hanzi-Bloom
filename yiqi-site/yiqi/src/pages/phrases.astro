@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import AudioButton from '../components/AudioButton.astro';
+import NumbersAndCounting from '../components/NumbersAndCounting.astro';
 import phrases from '../data/phrases.json';
 import '../styles/pinyin.css';
 ---
@@ -61,6 +62,8 @@ import '../styles/pinyin.css';
         ))}
       </ul>
     </section>
+
+    <NumbersAndCounting />
   </div>
 </Base>
 <style>

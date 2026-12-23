@@ -1,35 +1,70 @@
 ---
 import Base from '../layouts/Base.astro';
 import { downloads } from '../lib/downloads';
+import levels from '../data/levels.json';
 ---
-<Base title="Download the workbook">
+<Base title="Download workbooks">
   <div class="wrap band">
-    <h1>Download the workbook</h1>
-    <div class="files">
-      {downloads.map((d) => (
-        <article>
-          <h2>{d.title}</h2>
-          <p>{d.description}</p>
-          {d.available ? (
-            <>
-              <p class="meta">PDF · {d.size}</p>
-              <a class="btn btn-primary" href={d.href} download>Download PDF<span class="sr"> ({d.title})</span></a>
-            </>
-          ) : (
-            <p class="todo">TODO: this file has not been added yet.</p>
+    <h1>Download workbooks</h1>
+    <p>Choose an HSK level below to download its printable writing practice PDF.</p>
+
+    <div class="hsk-list">
+      {levels.map((l) => (
+        <section class:list={['level-box', { locked: l.status === 'locked' }]} aria-disabled={l.status === 'locked' ? 'true' : undefined}>
+          <div class="level-head">
+            <div>
+              <h2>{l.title}</h2>
+              <p class="sub">{l.status === 'open' ? `${l.description} · ${l.lessons} lessons · ${l.characters} characters` : l.description}</p>
+            </div>
+            {l.status === 'locked' && (
+              <span class="lock-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                Coming soon
+              </span>
+            )}
+          </div>
+
+          {l.status === 'open' && (
+            <div class="files">
+              {downloads.map((d) => (
+                <article class="file-card">
+                  <h3>{d.title}</h3>
+                  <p>{d.description}</p>
+                  {d.available ? (
+                    <>
+                      <p class="meta">PDF · {d.size}</p>
+                      <a class="btn btn-primary" href={d.href} download>Download PDF<span class="sr"> ({d.title})</span></a>
+                    </>
+                  ) : (
+                    <p class="todo">Not added yet.</p>
+                  )}
+                </article>
+              ))}
+            </div>
           )}
-        </article>
+        </section>
       ))}
     </div>
-    <p>Original workbook by <strong>@le.20.30</strong>.</p>
+
+    <p class="credit">Original workbook by <strong>@le.20.30</strong>.</p>
   </div>
 </Base>
 <style>
-  .files { display: grid; gap: var(--s4); margin-block-end: var(--s6); }
-  article { background: var(--card); border: 1px solid var(--stone); border-radius: 12px; padding: var(--s5); }
-  h2 { font-size: 1.375rem; }
+  .hsk-list { display: grid; gap: var(--s4); margin-block-end: var(--s6); }
+  .level-box { background: var(--card); border: 1px solid var(--stone); border-inline-start: 4px solid var(--seal); border-radius: 12px; padding: var(--s5); }
+  .level-box.locked { background: var(--locked-bg); border-inline-start-color: var(--stone); color: var(--locked-text); }
+  .level-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+  .level-head h2 { margin: 0 0 var(--s1); font-size: 1.5rem; }
+  .level-box.locked h2 { color: var(--locked-text); }
+  .sub { margin: 0; font-size: var(--text-small); color: var(--ink-muted); }
+  .level-box.locked .sub { color: var(--locked-text); }
+  .lock-pill { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-small); font-weight: 700; color: var(--locked-text); }
+  .files { display: grid; gap: var(--s4); margin-block-start: var(--s4); }
+  .file-card { background: var(--paper); border: 1px solid var(--stone); border-radius: 10px; padding: var(--s4); }
+  .file-card h3 { margin: 0 0 var(--s1); font-size: 1.15rem; }
   .meta { color: var(--ink-muted); font-size: var(--text-small); }
-  .todo { border: 1px dashed var(--seal); padding: var(--s3); margin: 0; }
+  .todo { border: 1px dashed var(--seal); padding: var(--s2) var(--s3); margin: 0; font-size: var(--text-small); }
+  .credit { margin: 0; color: var(--ink-muted); font-size: var(--text-small); }
   .sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
   @media (min-width: 768px) { .files { grid-template-columns: 1fr 1fr; } }
 </style>

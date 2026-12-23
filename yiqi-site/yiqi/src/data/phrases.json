@@ -1,85 +1,449 @@
 {
   "months": [
-    { "zh": "一月", "pinyin": "yī yuè", "english": "January" },
-    { "zh": "二月", "pinyin": "èr yuè", "english": "February" },
-    { "zh": "三月", "pinyin": "sān yuè", "english": "March" },
-    { "zh": "四月", "pinyin": "sì yuè", "english": "April" },
-    { "zh": "五月", "pinyin": "wǔ yuè", "english": "May" },
-    { "zh": "六月", "pinyin": "liù yuè", "english": "June" },
-    { "zh": "七月", "pinyin": "qī yuè", "english": "July" },
-    { "zh": "八月", "pinyin": "bā yuè", "english": "August" },
-    { "zh": "九月", "pinyin": "jiǔ yuè", "english": "September" },
-    { "zh": "十月", "pinyin": "shí yuè", "english": "October" },
-    { "zh": "十一月", "pinyin": "shí yī yuè", "english": "November" },
-    { "zh": "十二月", "pinyin": "shí èr yuè", "english": "December" }
+    {
+      "zh": "一月",
+      "pinyin": "yī yuè",
+      "english": "January"
+    },
+    {
+      "zh": "二月",
+      "pinyin": "èr yuè",
+      "english": "February"
+    },
+    {
+      "zh": "三月",
+      "pinyin": "sān yuè",
+      "english": "March"
+    },
+    {
+      "zh": "四月",
+      "pinyin": "sì yuè",
+      "english": "April"
+    },
+    {
+      "zh": "五月",
+      "pinyin": "wǔ yuè",
+      "english": "May"
+    },
+    {
+      "zh": "六月",
+      "pinyin": "liù yuè",
+      "english": "June"
+    },
+    {
+      "zh": "七月",
+      "pinyin": "qī yuè",
+      "english": "July"
+    },
+    {
+      "zh": "八月",
+      "pinyin": "bā yuè",
+      "english": "August"
+    },
+    {
+      "zh": "九月",
+      "pinyin": "jiǔ yuè",
+      "english": "September"
+    },
+    {
+      "zh": "十月",
+      "pinyin": "shí yuè",
+      "english": "October"
+    },
+    {
+      "zh": "十一月",
+      "pinyin": "shí yī yuè",
+      "english": "November"
+    },
+    {
+      "zh": "十二月",
+      "pinyin": "shí èr yuè",
+      "english": "December"
+    }
   ],
   "days": [
-    { "zh": "星期一", "pinyin": "xīng qī yī", "english": "Monday" },
-    { "zh": "星期二", "pinyin": "xīng qī èr", "english": "Tuesday" },
-    { "zh": "星期三", "pinyin": "xīng qī sān", "english": "Wednesday" },
-    { "zh": "星期四", "pinyin": "xīng qī sì", "english": "Thursday" },
-    { "zh": "星期五", "pinyin": "xīng qī wǔ", "english": "Friday" },
-    { "zh": "星期六", "pinyin": "xīng qī liù", "english": "Saturday" },
-    { "zh": "星期日", "pinyin": "xīng qī rì", "english": "Sunday (formal)" },
-    { "zh": "星期天", "pinyin": "xīng qī tiān", "english": "Sunday (spoken)" }
+    {
+      "zh": "星期一",
+      "pinyin": "xīng qī yī",
+      "english": "Monday"
+    },
+    {
+      "zh": "星期二",
+      "pinyin": "xīng qī èr",
+      "english": "Tuesday"
+    },
+    {
+      "zh": "星期三",
+      "pinyin": "xīng qī sān",
+      "english": "Wednesday"
+    },
+    {
+      "zh": "星期四",
+      "pinyin": "xīng qī sì",
+      "english": "Thursday"
+    },
+    {
+      "zh": "星期五",
+      "pinyin": "xīng qī wǔ",
+      "english": "Friday"
+    },
+    {
+      "zh": "星期六",
+      "pinyin": "xīng qī liù",
+      "english": "Saturday"
+    },
+    {
+      "zh": "星期日",
+      "pinyin": "xīng qī rì",
+      "english": "Sunday (formal)"
+    },
+    {
+      "zh": "星期天",
+      "pinyin": "xīng qī tiān",
+      "english": "Sunday (spoken)"
+    }
   ],
   "relativeDays": [
-    { "zh": "昨天", "pinyin": "zuó tiān", "english": "yesterday" },
-    { "zh": "今天", "pinyin": "jīn tiān", "english": "today" },
-    { "zh": "明天", "pinyin": "míng tiān", "english": "tomorrow" },
-    { "zh": "今年", "pinyin": "jīn nián", "english": "this year" },
-    { "zh": "明年", "pinyin": "míng nián", "english": "next year" }
+    {
+      "zh": "昨天",
+      "pinyin": "zuó tiān",
+      "english": "yesterday"
+    },
+    {
+      "zh": "今天",
+      "pinyin": "jīn tiān",
+      "english": "today"
+    },
+    {
+      "zh": "明天",
+      "pinyin": "míng tiān",
+      "english": "tomorrow"
+    },
+    {
+      "zh": "今年",
+      "pinyin": "jīn nián",
+      "english": "this year"
+    },
+    {
+      "zh": "明年",
+      "pinyin": "míng nián",
+      "english": "next year"
+    }
   ],
   "groups": [
     {
       "title": "Greetings & Polite Phrases",
       "items": [
-        { "zh": "你好", "pinyin": "nǐ hǎo", "english": "Hello" },
-        { "zh": "您好", "pinyin": "nín hǎo", "english": "Hello (polite)" },
-        { "zh": "大家好", "pinyin": "dà jiā hǎo", "english": "Hello everyone" },
-        { "zh": "谢谢", "pinyin": "xiè xie", "english": "Thank you" },
-        { "zh": "不客气", "pinyin": "bú kè qi", "english": "You're welcome" },
-        { "zh": "对不起", "pinyin": "duì bu qǐ", "english": "I'm sorry" },
-        { "zh": "没关系", "pinyin": "méi guān xi", "english": "It's okay / No problem" },
-        { "zh": "再见", "pinyin": "zài jiàn", "english": "Goodbye" },
-        { "zh": "请问", "pinyin": "qǐng wèn", "english": "Excuse me, may I ask..." }
+        {
+          "zh": "你好",
+          "pinyin": "nǐ hǎo",
+          "english": "Hello"
+        },
+        {
+          "zh": "您好",
+          "pinyin": "nín hǎo",
+          "english": "Hello (polite)"
+        },
+        {
+          "zh": "大家好",
+          "pinyin": "dà jiā hǎo",
+          "english": "Hello everyone"
+        },
+        {
+          "zh": "谢谢",
+          "pinyin": "xiè xie",
+          "english": "Thank you"
+        },
+        {
+          "zh": "不客气",
+          "pinyin": "bú kè qi",
+          "english": "You're welcome"
+        },
+        {
+          "zh": "对不起",
+          "pinyin": "duì bu qǐ",
+          "english": "I'm sorry"
+        },
+        {
+          "zh": "没关系",
+          "pinyin": "méi guān xi",
+          "english": "It's okay / No problem"
+        },
+        {
+          "zh": "再见",
+          "pinyin": "zài jiàn",
+          "english": "Goodbye"
+        },
+        {
+          "zh": "请问",
+          "pinyin": "qǐng wèn",
+          "english": "Excuse me, may I ask..."
+        }
       ]
     },
     {
       "title": "Introductions & People",
       "items": [
-        { "zh": "你叫什么名字？", "pinyin": "nǐ jiào shén me míng zi?", "english": "What is your name?" },
-        { "zh": "我是老师", "pinyin": "wǒ shì lǎo shī", "english": "I am a teacher" },
-        { "zh": "我是学生", "pinyin": "wǒ shì xué sheng", "english": "I am a student" },
-        { "zh": "很高兴认识你", "pinyin": "hěn gāo xìng rèn shi nǐ", "english": "Nice to meet you" },
-        { "zh": "好朋友", "pinyin": "hǎo péng you", "english": "good friend" },
-        { "zh": "中国人", "pinyin": "Zhōng guó rén", "english": "Chinese person" },
-        { "zh": "他们", "pinyin": "tā men", "english": "they" }
+        {
+          "zh": "你叫什么名字？",
+          "pinyin": "nǐ jiào shén me míng zi?",
+          "english": "What is your name?"
+        },
+        {
+          "zh": "我是老师",
+          "pinyin": "wǒ shì lǎo shī",
+          "english": "I am a teacher"
+        },
+        {
+          "zh": "我是学生",
+          "pinyin": "wǒ shì xué sheng",
+          "english": "I am a student"
+        },
+        {
+          "zh": "很高兴认识你",
+          "pinyin": "hěn gāo xìng rèn shi nǐ",
+          "english": "Nice to meet you"
+        },
+        {
+          "zh": "好朋友",
+          "pinyin": "hǎo péng you",
+          "english": "good friend"
+        },
+        {
+          "zh": "中国人",
+          "pinyin": "Zhōng guó rén",
+          "english": "Chinese person"
+        },
+        {
+          "zh": "他们",
+          "pinyin": "tā men",
+          "english": "they"
+        }
       ]
     },
     {
       "title": "Daily Life & Actions",
       "items": [
-        { "zh": "我爱你", "pinyin": "wǒ ài nǐ", "english": "I love you" },
-        { "zh": "我想喝茶", "pinyin": "wǒ xiǎng hē chá", "english": "I would like to drink tea" },
-        { "zh": "去学校", "pinyin": "qù xué xiào", "english": "go to school" },
-        { "zh": "回家", "pinyin": "huí jiā", "english": "go home" },
-        { "zh": "睡觉", "pinyin": "shuì jiào", "english": "to sleep" },
-        { "zh": "看书", "pinyin": "kàn shū", "english": "read a book" },
-        { "zh": "写字", "pinyin": "xiě zì", "english": "write characters" },
-        { "zh": "说汉语", "pinyin": "shuō Hàn yǔ", "english": "speak Chinese" }
+        {
+          "zh": "我爱你",
+          "pinyin": "wǒ ài nǐ",
+          "english": "I love you"
+        },
+        {
+          "zh": "我想喝茶",
+          "pinyin": "wǒ xiǎng hē chá",
+          "english": "I would like to drink tea"
+        },
+        {
+          "zh": "去学校",
+          "pinyin": "qù xué xiào",
+          "english": "go to school"
+        },
+        {
+          "zh": "回家",
+          "pinyin": "huí jiā",
+          "english": "go home"
+        },
+        {
+          "zh": "睡觉",
+          "pinyin": "shuì jiào",
+          "english": "to sleep"
+        },
+        {
+          "zh": "看书",
+          "pinyin": "kàn shū",
+          "english": "read a book"
+        },
+        {
+          "zh": "写字",
+          "pinyin": "xiě zì",
+          "english": "write characters"
+        },
+        {
+          "zh": "说汉语",
+          "pinyin": "shuō Hàn yǔ",
+          "english": "speak Chinese"
+        }
       ]
     },
     {
       "title": "Shopping, Weather & Travel",
       "items": [
-        { "zh": "多少钱？", "pinyin": "duō shao qián?", "english": "How much is it?" },
-        { "zh": "太贵了", "pinyin": "tài guì le", "english": "Too expensive" },
-        { "zh": "天气很好", "pinyin": "tiān qì hěn hǎo", "english": "The weather is very good" },
-        { "zh": "下雨了", "pinyin": "xià yǔ le", "english": "It's raining" },
-        { "zh": "去北京", "pinyin": "qù Běi jīng", "english": "go to Beijing" },
-        { "zh": "坐飞机", "pinyin": "zuò fēi jī", "english": "take an airplane" }
+        {
+          "zh": "多少钱？",
+          "pinyin": "duō shao qián?",
+          "english": "How much is it?"
+        },
+        {
+          "zh": "太贵了",
+          "pinyin": "tài guì le",
+          "english": "Too expensive"
+        },
+        {
+          "zh": "天气很好",
+          "pinyin": "tiān qì hěn hǎo",
+          "english": "The weather is very good"
+        },
+        {
+          "zh": "下雨了",
+          "pinyin": "xià yǔ le",
+          "english": "It's raining"
+        },
+        {
+          "zh": "去北京",
+          "pinyin": "qù Běi jīng",
+          "english": "go to Beijing"
+        },
+        {
+          "zh": "坐飞机",
+          "pinyin": "zuò fēi jī",
+          "english": "take an airplane"
+        }
       ]
+    }
+  ],
+  "numbers1to10": [
+    {
+      "num": 1,
+      "zh": "一",
+      "pinyin": "yī"
+    },
+    {
+      "num": 2,
+      "zh": "二",
+      "pinyin": "èr"
+    },
+    {
+      "num": 3,
+      "zh": "三",
+      "pinyin": "sān"
+    },
+    {
+      "num": 4,
+      "zh": "四",
+      "pinyin": "sì"
+    },
+    {
+      "num": 5,
+      "zh": "五",
+      "pinyin": "wǔ"
+    },
+    {
+      "num": 6,
+      "zh": "六",
+      "pinyin": "liù"
+    },
+    {
+      "num": 7,
+      "zh": "七",
+      "pinyin": "qī"
+    },
+    {
+      "num": 8,
+      "zh": "八",
+      "pinyin": "bā"
+    },
+    {
+      "num": 9,
+      "zh": "九",
+      "pinyin": "jiǔ"
+    },
+    {
+      "num": 10,
+      "zh": "十",
+      "pinyin": "shí"
+    }
+  ],
+  "tensExamples": [
+    {
+      "num": 11,
+      "zh": "十一",
+      "pinyin": "shí yī"
+    },
+    {
+      "num": 20,
+      "zh": "二十",
+      "pinyin": "èr shí"
+    },
+    {
+      "num": 21,
+      "zh": "二十一",
+      "pinyin": "èr shí yī"
+    },
+    {
+      "num": 30,
+      "zh": "三十",
+      "pinyin": "sān shí"
+    },
+    {
+      "num": 31,
+      "zh": "三十一",
+      "pinyin": "sān shí yī"
+    },
+    {
+      "num": 40,
+      "zh": "四十",
+      "pinyin": "sì shí"
+    },
+    {
+      "num": 41,
+      "zh": "四十一",
+      "pinyin": "sì shí yī"
+    },
+    {
+      "num": 50,
+      "zh": "五十",
+      "pinyin": "wǔ shí"
+    },
+    {
+      "num": 51,
+      "zh": "五十一",
+      "pinyin": "wǔ shí yī"
+    },
+    {
+      "num": 60,
+      "zh": "六十",
+      "pinyin": "liù shí"
+    },
+    {
+      "num": 61,
+      "zh": "六十一",
+      "pinyin": "liù shí yī"
+    },
+    {
+      "num": 70,
+      "zh": "七十",
+      "pinyin": "qī shí"
+    },
+    {
+      "num": 71,
+      "zh": "七十一",
+      "pinyin": "qī shí yī"
+    },
+    {
+      "num": 80,
+      "zh": "八十",
+      "pinyin": "bā shí"
+    },
+    {
+      "num": 81,
+      "zh": "八十一",
+      "pinyin": "bā shí yī"
+    },
+    {
+      "num": 90,
+      "zh": "九十",
+      "pinyin": "jiǔ shí"
+    },
+    {
+      "num": 91,
+      "zh": "九十一",
+      "pinyin": "jiǔ shí yī"
+    },
+    {
+      "num": 100,
+      "zh": "一百",
+      "pinyin": "yì bǎi"
     }
   ]
 }

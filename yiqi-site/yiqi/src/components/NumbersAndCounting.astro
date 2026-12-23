@@ -1,0 +1,124 @@
+---
+import AudioButton from './AudioButton.astro';
+import phrases from '../data/phrases.json';
+---
+<section class="num-section" aria-labelledby="num-heading">
+  <h2 id="num-heading">Numbers (1–100) &amp; How to Count</h2>
+
+  <h3>1 to 10</h3>
+  <ul class="grid num-grid">
+    {phrases.numbers1to10.map((n) => (
+      <li class="box center">
+        <span class="num-digit">{n.num}</span>
+        <span class="zh" lang="zh-Hans">{n.zh}</span>
+        <span class="py" lang="zh-Latn">{n.pinyin}</span>
+        <AudioButton say={n.zh} label={`${n.num}, ${n.zh}, ${n.pinyin}`} />
+      </li>
+    ))}
+  </ul>
+
+  <h3>20, 21, 30, 31 … 100</h3>
+  <ul class="grid num-grid-wide">
+    {phrases.tensExamples.map((n) => (
+      <li class="box center">
+        <span class="num-digit">{n.num}</span>
+        <span class="zh" lang="zh-Hans">{n.zh}</span>
+        <span class="py" lang="zh-Latn">{n.pinyin}</span>
+        <AudioButton say={n.zh} label={`${n.num}, ${n.zh}, ${n.pinyin}`} />
+      </li>
+    ))}
+  </ul>
+
+  <h3>How to count from 1 to 100</h3>
+  <div class="rules-grid">
+    <div class="box">
+      <p class="rule-title">11–19: <strong>十 (10) + digit</strong></p>
+      <p>Start with <span lang="zh-Hans">十</span> (shí) and add the ones digit.</p>
+      <p class="rule-ex"><span lang="zh-Hans">十一</span> (10 + 1 = 11) · <span lang="zh-Hans">十五</span> (10 + 5 = 15)</p>
+    </div>
+    <div class="box">
+      <p class="rule-title">20, 30 … 90: <strong>digit + 十 (10)</strong></p>
+      <p>Put the tens digit before <span lang="zh-Hans">十</span> (shí).</p>
+      <p class="rule-ex"><span lang="zh-Hans">二十</span> (2 × 10 = 20) · <span lang="zh-Hans">三十</span> (3 × 10 = 30)</p>
+    </div>
+    <div class="box">
+      <p class="rule-title">21–99: <strong>digit + 十 + digit</strong></p>
+      <p>Combine the tens with <span lang="zh-Hans">十</span>, then add the ones digit.</p>
+      <p class="rule-ex"><span lang="zh-Hans">二十一</span> (21) · <span lang="zh-Hans">三十一</span> (31) · <span lang="zh-Hans">九十九</span> (99)</p>
+    </div>
+    <div class="box">
+      <p class="rule-title">100: <strong>一 + 百 (bǎi)</strong></p>
+      <p>One hundred uses <span lang="zh-Hans">百</span> (bǎi, hundred): <span lang="zh-Hans">一百</span> (yì bǎi).</p>
+    </div>
+  </div>
+
+  <div class="box num-builder">
+    <label for="num-try"><strong>Try any number (1–100):</strong></label>
+    <div class="builder-row">
+      <input id="num-try" type="number" min="1" max="100" value="21" />
+      <div class="builder-out" aria-live="polite">
+        <span class="zh" id="num-zh" lang="zh-Hans">二十一</span>
+        <span class="py" id="num-py" lang="zh-Latn">èr shí yī</span>
+      </div>
+      <button type="button" class="audio" id="num-play" aria-label="Play number 21">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { speak } from '../lib/speak';
+  const digitsZh = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+  const digitsPy = ['', 'yī', 'èr', 'sān', 'sì', 'wǔ', 'liù', 'qī', 'bā', 'jiǔ'];
+
+  function toChinese(n: number): { zh: string; py: string } {
+    if (n === 100) return { zh: '一百', py: 'yì bǎi' };
+    if (n <= 9) return { zh: digitsZh[n], py: digitsPy[n] };
+    const t = Math.floor(n / 10);
+    const o = n % 10;
+    const zh = (t > 1 ? digitsZh[t] : '') + '十' + digitsZh[o];
+    const py = [t > 1 ? digitsPy[t] : '', 'shí', digitsPy[o]].filter(Boolean).join(' ');
+    return { zh, py };
+  }
+
+  const input = document.getElementById('num-try') as HTMLInputElement | null;
+  const zhEl = document.getElementById('num-zh');
+  const pyEl = document.getElementById('num-py');
+  const playBtn = document.getElementById('num-play');
+
+  function update() {
+    if (!input || !zhEl || !pyEl || !playBtn) return;
+    let val = Math.round(Number(input.value));
+    if (Number.isNaN(val) || val < 1) val = 1;
+    if (val > 100) val = 100;
+    const { zh, py } = toChinese(val);
+    zhEl.textContent = zh;
+    pyEl.textContent = py;
+    playBtn.setAttribute('aria-label', `Play ${val}, ${zh}, ${py}`);
+    playBtn.dataset.numZh = zh;
+  }
+
+  input?.addEventListener('input', update);
+  playBtn?.addEventListener('click', () => {
+    const zh = playBtn.dataset.numZh || '二十一';
+    speak(zh);
+  });
+  update();
+</script>
+
+<style>
+  .num-section { margin-block-start: var(--s7); padding-block-start: var(--s6); border-block-start: 1px solid var(--stone); }
+  .num-section h3 { margin-block: var(--s5) var(--s3); }
+  .num-grid { grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); }
+  .num-grid-wide { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+  .num-digit { font-size: var(--text-small); font-weight: 700; color: var(--ink-muted); }
+  .rules-grid { display: grid; gap: var(--s3); }
+  @media (min-width: 768px) { .rules-grid { grid-template-columns: repeat(2, 1fr); } }
+  .rule-title { margin-block-end: var(--s1); color: var(--seal-dark); }
+  .rule-ex { margin-block: var(--s2) 0; font-weight: 700; color: var(--roof); }
+  .num-builder { margin-block-start: var(--s4); display: grid; gap: var(--s3); }
+  .builder-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); }
+  .builder-row input { inline-size: 6rem; }
+  .builder-out { display: flex; align-items: baseline; gap: var(--s3); margin-inline-end: auto; }
+</style>

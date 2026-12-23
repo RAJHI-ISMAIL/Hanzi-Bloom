@@ -1,11 +1,36 @@
 ---
 import { toneName, type Syllable } from '../lib/pinyin';
 import ToneIcon from './ToneIcon.astro';
-interface Props { syllable: Syllable }
-const { initial, final, tone } = Astro.props.syllable;
+interface Props { syllable: Syllable; say?: string }
+const { syllable, say } = Astro.props;
+const { initial, final, tone } = syllable;
 ---
 <ul class="chips">
-  <li class:list={['chip', { empty: !initial }]}><small>Initial</small><strong>{initial || '∅'}</strong></li>
-  <li class="chip sky"><small>Final</small><strong>{final}</strong></li>
-  <li class="chip" style={`background: var(--card); border: 2px solid var(--tone-${tone})`}><small>Tone</small><strong><ToneIcon tone={tone} />{tone || '·'}<span class="sr"> {toneName(tone)}</span></strong></li>
+  <li>
+    {say ? (
+      <button type="button" class:list={['chip', { empty: !initial }]} data-say={say} aria-label={`Play ${syllable.pinyin}, initial ${initial || 'none'}`}>
+        <small>Initial</small><strong>{initial || '∅'}</strong>
+      </button>
+    ) : (
+      <span class:list={['chip', { empty: !initial }]}><small>Initial</small><strong>{initial || '∅'}</strong></span>
+    )}
+  </li>
+  <li>
+    {say ? (
+      <button type="button" class="chip sky" data-say={say} aria-label={`Play ${syllable.pinyin}, final ${final}`}>
+        <small>Final</small><strong>{final}</strong>
+      </button>
+    ) : (
+      <span class="chip sky"><small>Final</small><strong>{final}</strong></span>
+    )}
+  </li>
+  <li>
+    {say ? (
+      <button type="button" class="chip" style={`background: var(--card); border: 2px solid var(--tone-${tone})`} data-say={say} aria-label={`Play ${syllable.pinyin}, ${toneName(tone)}`}>
+        <small>Tone</small><strong><ToneIcon tone={tone} />{tone || '·'}<span class="sr"> {toneName(tone)}</span></strong>
+      </button>
+    ) : (
+      <span class="chip" style={`background: var(--card); border: 2px solid var(--tone-${tone})`}><small>Tone</small><strong><ToneIcon tone={tone} />{tone || '·'}<span class="sr"> {toneName(tone)}</span></strong></span>
+    )}
+  </li>
 </ul>

@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
+import AudioButton from '../../components/AudioButton.astro';
 import { characters, isPreview } from '../../lib/data';
+import phrases from '../../data/phrases.json';
 import '../../styles/pinyin.css';
 const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 ---
@@ -22,6 +24,50 @@ const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').
         </li>
       ))}
     </ul>
+
+    <section class="cal-section" aria-labelledby="cal-heading">
+      <div class="title-row">
+        <h2 id="cal-heading">Months &amp; Days</h2>
+        <a class="btn btn-outline" href="/phrases">All HSK 1 phrases →</a>
+      </div>
+      <p id="audio-status" role="status"></p>
+
+      <h3>Days of the week</h3>
+      <ul class="grid cal-grid">
+        {phrases.days.map((d) => (
+          <li class="box center">
+            <span class="zh" lang="zh-Hans">{d.zh}</span>
+            <span class="py" lang="zh-Latn">{d.pinyin}</span>
+            <span>{d.english}</span>
+            <AudioButton say={d.zh} label={`${d.zh}, ${d.pinyin}`} />
+          </li>
+        ))}
+      </ul>
+
+      <h3>Months</h3>
+      <ul class="grid cal-grid">
+        {phrases.months.map((m) => (
+          <li class="box center">
+            <span class="zh" lang="zh-Hans">{m.zh}</span>
+            <span class="py" lang="zh-Latn">{m.pinyin}</span>
+            <span>{m.english}</span>
+            <AudioButton say={m.zh} label={`${m.zh}, ${m.pinyin}`} />
+          </li>
+        ))}
+      </ul>
+
+      <h3>Yesterday, Today &amp; Tomorrow</h3>
+      <ul class="grid cal-grid">
+        {phrases.relativeDays.map((r) => (
+          <li class="box center">
+            <span class="zh" lang="zh-Hans">{r.zh}</span>
+            <span class="py" lang="zh-Latn">{r.pinyin}</span>
+            <span>{r.english}</span>
+            <AudioButton say={r.zh} label={`${r.zh}, ${r.pinyin}`} />
+          </li>
+        ))}
+      </ul>
+    </section>
   </div>
 </Base>
 <script>
@@ -40,3 +86,8 @@ const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').
   q.addEventListener('input', filter);
   lesson.addEventListener('change', filter);
 </script>
+<style>
+  .cal-section { margin-block-start: var(--s7); padding-block-start: var(--s6); border-block-start: 1px solid var(--stone); }
+  .cal-section h3 { margin-block: var(--s5) var(--s3); }
+  .cal-grid { grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); }
+</style>

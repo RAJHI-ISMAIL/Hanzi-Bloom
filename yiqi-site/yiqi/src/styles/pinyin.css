@@ -29,7 +29,8 @@
 .audio { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border: 0; border-radius: 50%; background: var(--seal-soft); color: var(--seal-dark); cursor: pointer; }
 .example { display: flex; flex-direction: column; align-items: center; gap: var(--s2); }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); padding: 0; margin: 0; list-style: none; }
-.chip { display: flex; flex-direction: column; align-items: center; min-inline-size: 5rem; padding: var(--s2) var(--s3); border: 1px solid var(--stone); border-radius: 12px; background: var(--stone); }
+.chip { display: flex; flex-direction: column; align-items: center; min-inline-size: 5rem; padding: var(--s2) var(--s3); border: 1px solid var(--stone); border-radius: 12px; background: var(--stone); font: inherit; color: inherit; }
+button.chip { cursor: pointer; }
 .chip.sky { background: var(--sky); }
 .chip.tone3 { background: var(--card); border: 2px solid var(--tone-3); }
 .chip strong { display: inline-flex; align-items: center; gap: var(--s1); }

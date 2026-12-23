@@ -14,6 +14,6 @@ const s = c.syllables[0];
     {c.english ? <span>{c.english}</span> : <span class="todo">Meaning to come</span>}
   </a>
   <AudioButton say={c.char} label={`${s.pinyin}, ${toneName(s.tone)}`} />
-  <Breakdown syllable={s} />
+  <Breakdown syllable={s} say={c.char} />
   <span class="todo">{c.strokes} strokes</span>
 </li>

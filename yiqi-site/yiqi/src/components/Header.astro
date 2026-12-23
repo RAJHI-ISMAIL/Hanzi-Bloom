@@ -2,13 +2,13 @@
 import Logo from './Logo.astro';
 import DownloadButton from './DownloadButton.astro';
 const links = [
-  ['/start-here', 'Start Here'], ['/hsk1', 'HSK 1'], ['/characters', 'Characters'], ['/download', 'Download'],
+  ['/start-here', 'Start Here'], ['/hsk1', 'HSK 1'], ['/characters', 'Characters'], ['/phrases', 'Phrases'], ['/download', 'Download'],
 ];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 <header>
   <div class="wrap bar">
-    <a class="home" href="/" aria-label="一起加油, home"><Logo /></a>
+    <a class="home" href="/home" aria-label="一起加油, home"><Logo /></a>
     <nav class="desktop" aria-label="Main">
       {links.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
     </nav>

@@ -1,1 +1,2064 @@
-{ "characters": [] }
+{
+  "characters": [
+    {
+      "char": "你",
+      "readings": [
+        "nǐ"
+      ],
+      "english": "you",
+      "lesson": 1
+    },
+    {
+      "char": "好",
+      "readings": [
+        "hǎo"
+      ],
+      "english": "good, well",
+      "lesson": 1
+    },
+    {
+      "char": "大",
+      "readings": [
+        "dà"
+      ],
+      "english": "big, large",
+      "lesson": 1
+    },
+    {
+      "char": "家",
+      "readings": [
+        "jiā"
+      ],
+      "english": "home, family",
+      "lesson": 1
+    },
+    {
+      "char": "学",
+      "readings": [
+        "xué"
+      ],
+      "english": "to study, learn",
+      "lesson": 1
+    },
+    {
+      "char": "上",
+      "readings": [
+        "shàng"
+      ],
+      "english": "up, on; to attend",
+      "lesson": 1
+    },
+    {
+      "char": "们",
+      "readings": [
+        "men"
+      ],
+      "english": "plural marker (people)",
+      "lesson": 1
+    },
+    {
+      "char": "老",
+      "readings": [
+        "lǎo"
+      ],
+      "english": "old",
+      "lesson": 1
+    },
+    {
+      "char": "师",
+      "readings": [
+        "shī"
+      ],
+      "english": "teacher, master",
+      "lesson": 1
+    },
+    {
+      "char": "您",
+      "readings": [
+        "nín"
+      ],
+      "english": "you (polite)",
+      "lesson": 1
+    },
+    {
+      "char": "谢",
+      "readings": [
+        "xiè"
+      ],
+      "english": "to thank",
+      "lesson": 1
+    },
+    {
+      "char": "不",
+      "readings": [
+        "bù"
+      ],
+      "english": "not, no",
+      "lesson": 1
+    },
+    {
+      "char": "客",
+      "readings": [
+        "kè"
+      ],
+      "english": "guest",
+      "lesson": 1
+    },
+    {
+      "char": "气",
+      "readings": [
+        "qì"
+      ],
+      "english": "air; politeness",
+      "lesson": 1
+    },
+    {
+      "char": "同",
+      "readings": [
+        "tóng"
+      ],
+      "english": "same, together",
+      "lesson": 1
+    },
+    {
+      "char": "再",
+      "readings": [
+        "zài"
+      ],
+      "english": "again",
+      "lesson": 1
+    },
+    {
+      "char": "见",
+      "readings": [
+        "jiàn"
+      ],
+      "english": "to see, to meet",
+      "lesson": 1
+    },
+    {
+      "char": "请",
+      "readings": [
+        "qǐng"
+      ],
+      "english": "please; to invite",
+      "lesson": 2
+    },
+    {
+      "char": "问",
+      "readings": [
+        "wèn"
+      ],
+      "english": "to ask",
+      "lesson": 2
+    },
+    {
+      "char": "叫",
+      "readings": [
+        "jiào"
+      ],
+      "english": "to be called",
+      "lesson": 2
+    },
+    {
+      "char": "什",
+      "readings": [
+        "shén"
+      ],
+      "english": "what",
+      "lesson": 2
+    },
+    {
+      "char": "么",
+      "readings": [
+        "me"
+      ],
+      "english": "suffix (what)",
+      "lesson": 2
+    },
+    {
+      "char": "名",
+      "readings": [
+        "míng"
+      ],
+      "english": "name",
+      "lesson": 2
+    },
+    {
+      "char": "字",
+      "readings": [
+        "zì"
+      ],
+      "english": "character, word",
+      "lesson": 2
+    },
+    {
+      "char": "我",
+      "readings": [
+        "wǒ"
+      ],
+      "english": "I, me",
+      "lesson": 2
+    },
+    {
+      "char": "是",
+      "readings": [
+        "shì"
+      ],
+      "english": "to be, is",
+      "lesson": 2
+    },
+    {
+      "char": "对",
+      "readings": [
+        "duì"
+      ],
+      "english": "correct, right",
+      "lesson": 2
+    },
+    {
+      "char": "起",
+      "readings": [
+        "qǐ"
+      ],
+      "english": "to rise, get up",
+      "lesson": 2
+    },
+    {
+      "char": "没",
+      "readings": [
+        "méi"
+      ],
+      "english": "not have, no",
+      "lesson": 2
+    },
+    {
+      "char": "关",
+      "readings": [
+        "guān"
+      ],
+      "english": "to close; to relate",
+      "lesson": 2
+    },
+    {
+      "char": "系",
+      "readings": [
+        "xì"
+      ],
+      "english": "to relate, connect",
+      "lesson": 2
+    },
+    {
+      "char": "事",
+      "readings": [
+        "shì"
+      ],
+      "english": "matter, thing",
+      "lesson": 2
+    },
+    {
+      "char": "很",
+      "readings": [
+        "hěn"
+      ],
+      "english": "very",
+      "lesson": 2
+    },
+    {
+      "char": "高",
+      "readings": [
+        "gāo"
+      ],
+      "english": "tall, high",
+      "lesson": 2
+    },
+    {
+      "char": "兴",
+      "readings": [
+        "xìng",
+        "xīng"
+      ],
+      "english": "joy, interest",
+      "lesson": 2,
+      "notes": "xìng in 高兴 (Lesson 2); xīng in 大兴 (Lesson 15)"
+    },
+    {
+      "char": "认",
+      "readings": [
+        "rèn"
+      ],
+      "english": "to recognize",
+      "lesson": 2
+    },
+    {
+      "char": "识",
+      "readings": [
+        "shí"
+      ],
+      "english": "to know, recognize",
+      "lesson": 2
+    },
+    {
+      "char": "也",
+      "readings": [
+        "yě"
+      ],
+      "english": "also, too",
+      "lesson": 2
+    },
+    {
+      "char": "人",
+      "readings": [
+        "rén"
+      ],
+      "english": "person, people",
+      "lesson": 3
+    },
+    {
+      "char": "的",
+      "readings": [
+        "de"
+      ],
+      "english": "possessive particle",
+      "lesson": 3
+    },
+    {
+      "char": "中",
+      "readings": [
+        "zhōng"
+      ],
+      "english": "middle, China",
+      "lesson": 3
+    },
+    {
+      "char": "国",
+      "readings": [
+        "guó"
+      ],
+      "english": "country",
+      "lesson": 3
+    },
+    {
+      "char": "法",
+      "readings": [
+        "fǎ"
+      ],
+      "english": "law, method; France",
+      "lesson": 3
+    },
+    {
+      "char": "文",
+      "readings": [
+        "wén"
+      ],
+      "english": "language, writing",
+      "lesson": 3
+    },
+    {
+      "char": "这",
+      "readings": [
+        "zhè"
+      ],
+      "english": "this",
+      "lesson": 3
+    },
+    {
+      "char": "谁",
+      "readings": [
+        "shuí"
+      ],
+      "english": "who",
+      "lesson": 3
+    },
+    {
+      "char": "女",
+      "readings": [
+        "nǚ"
+      ],
+      "english": "female, woman",
+      "lesson": 3
+    },
+    {
+      "char": "朋",
+      "readings": [
+        "péng"
+      ],
+      "english": "friend",
+      "lesson": 3
+    },
+    {
+      "char": "友",
+      "readings": [
+        "yǒu"
+      ],
+      "english": "friend",
+      "lesson": 3
+    },
+    {
+      "char": "哪",
+      "readings": [
+        "nǎ"
+      ],
+      "english": "which",
+      "lesson": 3
+    },
+    {
+      "char": "她",
+      "readings": [
+        "tā"
+      ],
+      "english": "she, her",
+      "lesson": 3
+    },
+    {
+      "char": "泰",
+      "readings": [
+        "tài"
+      ],
+      "english": "Thai; peaceful",
+      "lesson": 3
+    },
+    {
+      "char": "喂",
+      "readings": [
+        "wèi"
+      ],
+      "english": "hello (phone)",
+      "lesson": 3
+    },
+    {
+      "char": "姐",
+      "readings": [
+        "jiě"
+      ],
+      "english": "elder sister",
+      "lesson": 3
+    },
+    {
+      "char": "工",
+      "readings": [
+        "gōng"
+      ],
+      "english": "work, labor",
+      "lesson": 3
+    },
+    {
+      "char": "作",
+      "readings": [
+        "zuò"
+      ],
+      "english": "to do, to work",
+      "lesson": 3
+    },
+    {
+      "char": "还",
+      "readings": [
+        "hái"
+      ],
+      "english": "still, also",
+      "lesson": 3
+    },
+    {
+      "char": "忙",
+      "readings": [
+        "máng"
+      ],
+      "english": "busy",
+      "lesson": 3
+    },
+    {
+      "char": "吗",
+      "readings": [
+        "ma"
+      ],
+      "english": "question particle",
+      "lesson": 3
+    },
+    {
+      "char": "太",
+      "readings": [
+        "tài"
+      ],
+      "english": "too, extremely",
+      "lesson": 3
+    },
+    {
+      "char": "想",
+      "readings": [
+        "xiǎng"
+      ],
+      "english": "to want, to think",
+      "lesson": 3
+    },
+    {
+      "char": "有",
+      "readings": [
+        "yǒu"
+      ],
+      "english": "to have",
+      "lesson": 4
+    },
+    {
+      "char": "多",
+      "readings": [
+        "duō"
+      ],
+      "english": "many, much",
+      "lesson": 4
+    },
+    {
+      "char": "少",
+      "readings": [
+        "shǎo"
+      ],
+      "english": "few, less",
+      "lesson": 4
+    },
+    {
+      "char": "个",
+      "readings": [
+        "gè"
+      ],
+      "english": "general measure word",
+      "lesson": 4
+    },
+    {
+      "char": "哥",
+      "readings": [
+        "gē"
+      ],
+      "english": "elder brother",
+      "lesson": 4
+    },
+    {
+      "char": "呢",
+      "readings": [
+        "ne"
+      ],
+      "english": "particle (and you?)",
+      "lesson": 4
+    },
+    {
+      "char": "几",
+      "readings": [
+        "jǐ"
+      ],
+      "english": "how many",
+      "lesson": 4
+    },
+    {
+      "char": "口",
+      "readings": [
+        "kǒu"
+      ],
+      "english": "mouth; measure word for family members",
+      "lesson": 4
+    },
+    {
+      "char": "爸",
+      "readings": [
+        "bà"
+      ],
+      "english": "dad",
+      "lesson": 4
+    },
+    {
+      "char": "妈",
+      "readings": [
+        "mā"
+      ],
+      "english": "mom",
+      "lesson": 4
+    },
+    {
+      "char": "妹",
+      "readings": [
+        "mèi"
+      ],
+      "english": "younger sister",
+      "lesson": 4
+    },
+    {
+      "char": "和",
+      "readings": [
+        "hé"
+      ],
+      "english": "and",
+      "lesson": 4
+    },
+    {
+      "char": "儿",
+      "readings": [
+        "ér"
+      ],
+      "english": "son, child",
+      "lesson": 4
+    },
+    {
+      "char": "子",
+      "readings": [
+        "zǐ"
+      ],
+      "english": "son, child; suffix",
+      "lesson": 4
+    },
+    {
+      "char": "孩",
+      "readings": [
+        "hái"
+      ],
+      "english": "child",
+      "lesson": 4
+    },
+    {
+      "char": "岁",
+      "readings": [
+        "suì"
+      ],
+      "english": "years old",
+      "lesson": 4
+    },
+    {
+      "char": "他",
+      "readings": [
+        "tā"
+      ],
+      "english": "he, him",
+      "lesson": 4
+    },
+    {
+      "char": "今",
+      "readings": [
+        "jīn"
+      ],
+      "english": "today, now",
+      "lesson": 4
+    },
+    {
+      "char": "年",
+      "readings": [
+        "nián"
+      ],
+      "english": "year",
+      "lesson": 4
+    },
+    {
+      "char": "天",
+      "readings": [
+        "tiān"
+      ],
+      "english": "day; sky",
+      "lesson": 5
+    },
+    {
+      "char": "号",
+      "readings": [
+        "hào"
+      ],
+      "english": "date (day of month); number",
+      "lesson": 5
+    },
+    {
+      "char": "月",
+      "readings": [
+        "yuè"
+      ],
+      "english": "month; moon",
+      "lesson": 5
+    },
+    {
+      "char": "日",
+      "readings": [
+        "rì"
+      ],
+      "english": "day; sun",
+      "lesson": 5
+    },
+    {
+      "char": "星",
+      "readings": [
+        "xīng"
+      ],
+      "english": "star",
+      "lesson": 5
+    },
+    {
+      "char": "期",
+      "readings": [
+        "qī"
+      ],
+      "english": "period (week)",
+      "lesson": 5
+    },
+    {
+      "char": "休",
+      "readings": [
+        "xiū"
+      ],
+      "english": "to rest",
+      "lesson": 5
+    },
+    {
+      "char": "息",
+      "readings": [
+        "xī"
+      ],
+      "english": "to rest; breath",
+      "lesson": 5
+    },
+    {
+      "char": "会",
+      "readings": [
+        "huì"
+      ],
+      "english": "can, will; to know how to",
+      "lesson": 5
+    },
+    {
+      "char": "做",
+      "readings": [
+        "zuò"
+      ],
+      "english": "to do, to make",
+      "lesson": 5
+    },
+    {
+      "char": "饭",
+      "readings": [
+        "fàn"
+      ],
+      "english": "meal; cooked rice",
+      "lesson": 5
+    },
+    {
+      "char": "面",
+      "readings": [
+        "miàn"
+      ],
+      "english": "noodles; face",
+      "lesson": 5
+    },
+    {
+      "char": "条",
+      "readings": [
+        "tiáo"
+      ],
+      "english": "strip; measure word",
+      "lesson": 5
+    },
+    {
+      "char": "饺",
+      "readings": [
+        "jiǎo"
+      ],
+      "english": "dumpling",
+      "lesson": 5
+    },
+    {
+      "char": "一",
+      "readings": [
+        "yī"
+      ],
+      "english": "one",
+      "lesson": 5
+    },
+    {
+      "char": "些",
+      "readings": [
+        "xiē"
+      ],
+      "english": "some, a few",
+      "lesson": 5
+    },
+    {
+      "char": "菜",
+      "readings": [
+        "cài"
+      ],
+      "english": "dish; vegetable",
+      "lesson": 5
+    },
+    {
+      "char": "下",
+      "readings": [
+        "xià"
+      ],
+      "english": "down, below; next",
+      "lesson": 5
+    },
+    {
+      "char": "班",
+      "readings": [
+        "bān"
+      ],
+      "english": "class; shift (finish work)",
+      "lesson": 5
+    },
+    {
+      "char": "新",
+      "readings": [
+        "xīn"
+      ],
+      "english": "new",
+      "lesson": 5
+    },
+    {
+      "char": "电",
+      "readings": [
+        "diàn"
+      ],
+      "english": "electricity",
+      "lesson": 5
+    },
+    {
+      "char": "脑",
+      "readings": [
+        "nǎo"
+      ],
+      "english": "brain (computer)",
+      "lesson": 5
+    },
+    {
+      "char": "真",
+      "readings": [
+        "zhēn"
+      ],
+      "english": "really, truly",
+      "lesson": 5
+    },
+    {
+      "char": "看",
+      "readings": [
+        "kàn"
+      ],
+      "english": "to look, to watch",
+      "lesson": 5
+    },
+    {
+      "char": "喜",
+      "readings": [
+        "xǐ"
+      ],
+      "english": "happy; to like",
+      "lesson": 5
+    },
+    {
+      "char": "欢",
+      "readings": [
+        "huān"
+      ],
+      "english": "joyful (to like)",
+      "lesson": 5
+    },
+    {
+      "char": "它",
+      "readings": [
+        "tā"
+      ],
+      "english": "it",
+      "lesson": 5
+    },
+    {
+      "char": "手",
+      "readings": [
+        "shǒu"
+      ],
+      "english": "hand",
+      "lesson": 6
+    },
+    {
+      "char": "机",
+      "readings": [
+        "jī"
+      ],
+      "english": "machine (mobile phone)",
+      "lesson": 6
+    },
+    {
+      "char": "话",
+      "readings": [
+        "huà"
+      ],
+      "english": "speech, words",
+      "lesson": 6
+    },
+    {
+      "char": "明",
+      "readings": [
+        "míng"
+      ],
+      "english": "bright; tomorrow",
+      "lesson": 6
+    },
+    {
+      "char": "去",
+      "readings": [
+        "qù"
+      ],
+      "english": "to go",
+      "lesson": 6
+    },
+    {
+      "char": "超",
+      "readings": [
+        "chāo"
+      ],
+      "english": "super; to exceed",
+      "lesson": 6
+    },
+    {
+      "char": "市",
+      "readings": [
+        "shì"
+      ],
+      "english": "city; market (supermarket)",
+      "lesson": 6
+    },
+    {
+      "char": "买",
+      "readings": [
+        "mǎi"
+      ],
+      "english": "to buy",
+      "lesson": 6
+    },
+    {
+      "char": "东",
+      "readings": [
+        "dōng"
+      ],
+      "english": "east",
+      "lesson": 6
+    },
+    {
+      "char": "西",
+      "readings": [
+        "xī"
+      ],
+      "english": "west (thing)",
+      "lesson": 6
+    },
+    {
+      "char": "牛",
+      "readings": [
+        "niú"
+      ],
+      "english": "cow",
+      "lesson": 6
+    },
+    {
+      "char": "奶",
+      "readings": [
+        "nǎi"
+      ],
+      "english": "milk",
+      "lesson": 6
+    },
+    {
+      "char": "吃",
+      "readings": [
+        "chī"
+      ],
+      "english": "to eat",
+      "lesson": 6
+    },
+    {
+      "char": "晚",
+      "readings": [
+        "wǎn"
+      ],
+      "english": "evening; late",
+      "lesson": 6
+    },
+    {
+      "char": "那",
+      "readings": [
+        "nà"
+      ],
+      "english": "that",
+      "lesson": 6
+    },
+    {
+      "char": "边",
+      "readings": [
+        "biān"
+      ],
+      "english": "side",
+      "lesson": 6
+    },
+    {
+      "char": "包",
+      "readings": [
+        "bāo"
+      ],
+      "english": "bag; to wrap",
+      "lesson": 6
+    },
+    {
+      "char": "非",
+      "readings": [
+        "fēi"
+      ],
+      "english": "not; very",
+      "lesson": 6
+    },
+    {
+      "char": "常",
+      "readings": [
+        "cháng"
+      ],
+      "english": "often; usual",
+      "lesson": 6
+    },
+    {
+      "char": "米",
+      "readings": [
+        "mǐ"
+      ],
+      "english": "rice (uncooked)",
+      "lesson": 6
+    },
+    {
+      "char": "怎",
+      "readings": [
+        "zěn"
+      ],
+      "english": "how",
+      "lesson": 6
+    },
+    {
+      "char": "坐",
+      "readings": [
+        "zuò"
+      ],
+      "english": "to sit; to travel by",
+      "lesson": 6
+    },
+    {
+      "char": "出",
+      "readings": [
+        "chū"
+      ],
+      "english": "to go out",
+      "lesson": 6
+    },
+    {
+      "char": "租",
+      "readings": [
+        "zū"
+      ],
+      "english": "to rent",
+      "lesson": 6
+    },
+    {
+      "char": "车",
+      "readings": [
+        "chē"
+      ],
+      "english": "car, vehicle",
+      "lesson": 6
+    },
+    {
+      "char": "现",
+      "readings": [
+        "xiàn"
+      ],
+      "english": "now; present",
+      "lesson": 7
+    },
+    {
+      "char": "在",
+      "readings": [
+        "zài"
+      ],
+      "english": "at, in; (now)",
+      "lesson": 7
+    },
+    {
+      "char": "点",
+      "readings": [
+        "diǎn"
+      ],
+      "english": "o'clock; dot",
+      "lesson": 7
+    },
+    {
+      "char": "早",
+      "readings": [
+        "zǎo"
+      ],
+      "english": "early; morning",
+      "lesson": 7
+    },
+    {
+      "char": "午",
+      "readings": [
+        "wǔ"
+      ],
+      "english": "noon",
+      "lesson": 7
+    },
+    {
+      "char": "分",
+      "readings": [
+        "fēn"
+      ],
+      "english": "minute; to divide",
+      "lesson": 7
+    },
+    {
+      "char": "课",
+      "readings": [
+        "kè"
+      ],
+      "english": "class, lesson",
+      "lesson": 7
+    },
+    {
+      "char": "吧",
+      "readings": [
+        "ba"
+      ],
+      "english": "suggestion particle",
+      "lesson": 7
+    },
+    {
+      "char": "影",
+      "readings": [
+        "yǐng"
+      ],
+      "english": "shadow (movie)",
+      "lesson": 7
+    },
+    {
+      "char": "院",
+      "readings": [
+        "yuàn"
+      ],
+      "english": "courtyard; institution",
+      "lesson": 7
+    },
+    {
+      "char": "半",
+      "readings": [
+        "bàn"
+      ],
+      "english": "half",
+      "lesson": 7
+    },
+    {
+      "char": "里",
+      "readings": [
+        "lǐ"
+      ],
+      "english": "inside",
+      "lesson": 7
+    },
+    {
+      "char": "医",
+      "readings": [
+        "yī"
+      ],
+      "english": "medicine; doctor",
+      "lesson": 7
+    },
+    {
+      "char": "店",
+      "readings": [
+        "diàn"
+      ],
+      "english": "shop, store",
+      "lesson": 7
+    },
+    {
+      "char": "钟",
+      "readings": [
+        "zhōng"
+      ],
+      "english": "clock, bell",
+      "lesson": 7
+    },
+    {
+      "char": "后",
+      "readings": [
+        "hòu"
+      ],
+      "english": "after, behind",
+      "lesson": 7
+    },
+    {
+      "char": "房",
+      "readings": [
+        "fáng"
+      ],
+      "english": "house, room",
+      "lesson": 8
+    },
+    {
+      "char": "间",
+      "readings": [
+        "jiān"
+      ],
+      "english": "room; space",
+      "lesson": 8
+    },
+    {
+      "char": "外",
+      "readings": [
+        "wài"
+      ],
+      "english": "outside",
+      "lesson": 8
+    },
+    {
+      "char": "只",
+      "readings": [
+        "zhī"
+      ],
+      "english": "measure word for animals",
+      "lesson": 8
+    },
+    {
+      "char": "小",
+      "readings": [
+        "xiǎo"
+      ],
+      "english": "small",
+      "lesson": 8
+    },
+    {
+      "char": "猫",
+      "readings": [
+        "māo"
+      ],
+      "english": "cat",
+      "lesson": 8
+    },
+    {
+      "char": "桌",
+      "readings": [
+        "zhuō"
+      ],
+      "english": "table",
+      "lesson": 8
+    },
+    {
+      "char": "漂",
+      "readings": [
+        "piào"
+      ],
+      "english": "pretty",
+      "lesson": 8
+    },
+    {
+      "char": "亮",
+      "readings": [
+        "liàng"
+      ],
+      "english": "bright; beautiful",
+      "lesson": 8
+    },
+    {
+      "char": "校",
+      "readings": [
+        "xiào"
+      ],
+      "english": "school",
+      "lesson": 8
+    },
+    {
+      "char": "书",
+      "readings": [
+        "shū"
+      ],
+      "english": "book",
+      "lesson": 8
+    },
+    {
+      "char": "前",
+      "readings": [
+        "qián"
+      ],
+      "english": "front; before",
+      "lesson": 8
+    },
+    {
+      "char": "能",
+      "readings": [
+        "néng"
+      ],
+      "english": "can, to be able to",
+      "lesson": 8
+    },
+    {
+      "char": "到",
+      "readings": [
+        "dào"
+      ],
+      "english": "to arrive",
+      "lesson": 8
+    },
+    {
+      "char": "病",
+      "readings": [
+        "bìng"
+      ],
+      "english": "illness; sick",
+      "lesson": 8
+    },
+    {
+      "char": "生",
+      "readings": [
+        "shēng"
+      ],
+      "english": "to be born; student; raw",
+      "lesson": 8
+    },
+    {
+      "char": "椅",
+      "readings": [
+        "yǐ"
+      ],
+      "english": "chair",
+      "lesson": 9
+    },
+    {
+      "char": "本",
+      "readings": [
+        "běn"
+      ],
+      "english": "measure word for books; root",
+      "lesson": 9
+    },
+    {
+      "char": "第",
+      "readings": [
+        "dì"
+      ],
+      "english": "ordinal prefix (No. …)",
+      "lesson": 9
+    },
+    {
+      "char": "习",
+      "readings": [
+        "xí"
+      ],
+      "english": "to practice (to study)",
+      "lesson": 9
+    },
+    {
+      "char": "白",
+      "readings": [
+        "bái"
+      ],
+      "english": "white",
+      "lesson": 9
+    },
+    {
+      "char": "读",
+      "readings": [
+        "dú"
+      ],
+      "english": "to read",
+      "lesson": 9
+    },
+    {
+      "char": "唱",
+      "readings": [
+        "chàng"
+      ],
+      "english": "to sing",
+      "lesson": 9
+    },
+    {
+      "char": "歌",
+      "readings": [
+        "gē"
+      ],
+      "english": "song",
+      "lesson": 9
+    },
+    {
+      "char": "听",
+      "readings": [
+        "tīng"
+      ],
+      "english": "to listen",
+      "lesson": 9
+    },
+    {
+      "char": "视",
+      "readings": [
+        "shì"
+      ],
+      "english": "to look at (TV)",
+      "lesson": 9
+    },
+    {
+      "char": "狗",
+      "readings": [
+        "gǒu"
+      ],
+      "english": "dog",
+      "lesson": 9
+    },
+    {
+      "char": "玩",
+      "readings": [
+        "wán"
+      ],
+      "english": "to play",
+      "lesson": 9
+    },
+    {
+      "char": "杯",
+      "readings": [
+        "bēi"
+      ],
+      "english": "cup, glass",
+      "lesson": 10
+    },
+    {
+      "char": "售",
+      "readings": [
+        "shòu"
+      ],
+      "english": "to sell",
+      "lesson": 10
+    },
+    {
+      "char": "货",
+      "readings": [
+        "huò"
+      ],
+      "english": "goods",
+      "lesson": 10
+    },
+    {
+      "char": "员",
+      "readings": [
+        "yuán"
+      ],
+      "english": "staff, member",
+      "lesson": 10
+    },
+    {
+      "char": "钱",
+      "readings": [
+        "qián"
+      ],
+      "english": "money",
+      "lesson": 10
+    },
+    {
+      "char": "快",
+      "readings": [
+        "kuài"
+      ],
+      "english": "fast; soon",
+      "lesson": 10
+    },
+    {
+      "char": "水",
+      "readings": [
+        "shuǐ"
+      ],
+      "english": "water",
+      "lesson": 10
+    },
+    {
+      "char": "果",
+      "readings": [
+        "guǒ"
+      ],
+      "english": "fruit",
+      "lesson": 10
+    },
+    {
+      "char": "斤",
+      "readings": [
+        "jīn"
+      ],
+      "english": "jin (500 g)",
+      "lesson": 10
+    },
+    {
+      "char": "苹",
+      "readings": [
+        "píng"
+      ],
+      "english": "apple",
+      "lesson": 10
+    },
+    {
+      "char": "便",
+      "readings": [
+        "pián"
+      ],
+      "english": "cheap",
+      "lesson": 10
+    },
+    {
+      "char": "宜",
+      "readings": [
+        "yí"
+      ],
+      "english": "suitable; cheap",
+      "lesson": 10
+    },
+    {
+      "char": "商",
+      "readings": [
+        "shāng"
+      ],
+      "english": "commerce",
+      "lesson": 10
+    },
+    {
+      "char": "衣",
+      "readings": [
+        "yī"
+      ],
+      "english": "clothes",
+      "lesson": 10
+    },
+    {
+      "char": "服",
+      "readings": [
+        "fú"
+      ],
+      "english": "clothes; to serve",
+      "lesson": 10
+    },
+    {
+      "char": "件",
+      "readings": [
+        "jiàn"
+      ],
+      "english": "measure word for clothes",
+      "lesson": 10
+    },
+    {
+      "char": "元",
+      "readings": [
+        "yuán"
+      ],
+      "english": "yuan (currency)",
+      "lesson": 10
+    },
+    {
+      "char": "样",
+      "readings": [
+        "yàng"
+      ],
+      "english": "kind, appearance",
+      "lesson": 10
+    },
+    {
+      "char": "贵",
+      "readings": [
+        "guì"
+      ],
+      "english": "expensive",
+      "lesson": 10
+    },
+    {
+      "char": "穿",
+      "readings": [
+        "chuān"
+      ],
+      "english": "to wear",
+      "lesson": 10
+    },
+    {
+      "char": "男",
+      "readings": [
+        "nán"
+      ],
+      "english": "male, man",
+      "lesson": 10
+    },
+    {
+      "char": "时",
+      "readings": [
+        "shí"
+      ],
+      "english": "time",
+      "lesson": 11
+    },
+    {
+      "char": "候",
+      "readings": [
+        "hòu"
+      ],
+      "english": "to wait; time",
+      "lesson": 11
+    },
+    {
+      "char": "知",
+      "readings": [
+        "zhī"
+      ],
+      "english": "to know",
+      "lesson": 11
+    },
+    {
+      "char": "道",
+      "readings": [
+        "dào"
+      ],
+      "english": "way; to say (to know)",
+      "lesson": 11
+    },
+    {
+      "char": "正",
+      "readings": [
+        "zhèng"
+      ],
+      "english": "just, right now",
+      "lesson": 11
+    },
+    {
+      "char": "找",
+      "readings": [
+        "zhǎo"
+      ],
+      "english": "to look for",
+      "lesson": 11
+    },
+    {
+      "char": "开",
+      "readings": [
+        "kāi"
+      ],
+      "english": "to open; to drive",
+      "lesson": 11
+    },
+    {
+      "char": "弟",
+      "readings": [
+        "dì"
+      ],
+      "english": "younger brother",
+      "lesson": 11
+    },
+    {
+      "char": "床",
+      "readings": [
+        "chuáng"
+      ],
+      "english": "bed",
+      "lesson": 11
+    },
+    {
+      "char": "睡",
+      "readings": [
+        "shuì"
+      ],
+      "english": "to sleep",
+      "lesson": 11
+    },
+    {
+      "char": "觉",
+      "readings": [
+        "jiào",
+        "jué"
+      ],
+      "english": "sleep",
+      "lesson": 11,
+      "notes": "jiào in 睡觉 (Lesson 11); jué in 觉得 (Lesson 12)"
+    },
+    {
+      "char": "昨",
+      "readings": [
+        "zuó"
+      ],
+      "english": "yesterday",
+      "lesson": 11
+    },
+    {
+      "char": "说",
+      "readings": [
+        "shuō"
+      ],
+      "english": "to say, to speak",
+      "lesson": 11
+    },
+    {
+      "char": "要",
+      "readings": [
+        "yào"
+      ],
+      "english": "to want; will",
+      "lesson": 11
+    },
+    {
+      "char": "雨",
+      "readings": [
+        "yǔ"
+      ],
+      "english": "rain",
+      "lesson": 12
+    },
+    {
+      "char": "了",
+      "readings": [
+        "le"
+      ],
+      "english": "completed-action particle",
+      "lesson": 12
+    },
+    {
+      "char": "得",
+      "readings": [
+        "de"
+      ],
+      "english": "(to feel)",
+      "lesson": 12
+    },
+    {
+      "char": "冷",
+      "readings": [
+        "lěng"
+      ],
+      "english": "cold",
+      "lesson": 12
+    },
+    {
+      "char": "雪",
+      "readings": [
+        "xuě"
+      ],
+      "english": "snow",
+      "lesson": 12
+    },
+    {
+      "char": "来",
+      "readings": [
+        "lái"
+      ],
+      "english": "to come",
+      "lesson": 12
+    },
+    {
+      "char": "公",
+      "readings": [
+        "gōng"
+      ],
+      "english": "public",
+      "lesson": 12
+    },
+    {
+      "char": "司",
+      "readings": [
+        "sī"
+      ],
+      "english": "company",
+      "lesson": 12
+    },
+    {
+      "char": "药",
+      "readings": [
+        "yào"
+      ],
+      "english": "medicine",
+      "lesson": 12
+    },
+    {
+      "char": "回",
+      "readings": [
+        "huí"
+      ],
+      "english": "to return",
+      "lesson": 12
+    },
+    {
+      "char": "喝",
+      "readings": [
+        "hē"
+      ],
+      "english": "to drink",
+      "lesson": 12
+    },
+    {
+      "char": "热",
+      "readings": [
+        "rè"
+      ],
+      "english": "hot",
+      "lesson": 12
+    },
+    {
+      "char": "可",
+      "readings": [
+        "kě"
+      ],
+      "english": "can, may",
+      "lesson": 13
+    },
+    {
+      "char": "以",
+      "readings": [
+        "yǐ"
+      ],
+      "english": "by means of (can)",
+      "lesson": 13
+    },
+    {
+      "char": "题",
+      "readings": [
+        "tí"
+      ],
+      "english": "question, topic",
+      "lesson": 13
+    },
+    {
+      "char": "卖",
+      "readings": [
+        "mài"
+      ],
+      "english": "to sell",
+      "lesson": 13
+    },
+    {
+      "char": "打",
+      "readings": [
+        "dǎ"
+      ],
+      "english": "to hit; to make (a call)",
+      "lesson": 13
+    },
+    {
+      "char": "务",
+      "readings": [
+        "wù"
+      ],
+      "english": "service, affairs",
+      "lesson": 13
+    },
+    {
+      "char": "士",
+      "readings": [
+        "shì"
+      ],
+      "english": "(madam)",
+      "lesson": 13
+    },
+    {
+      "char": "给",
+      "readings": [
+        "gěi"
+      ],
+      "english": "to give",
+      "lesson": 13
+    },
+    {
+      "char": "鸡",
+      "readings": [
+        "jī"
+      ],
+      "english": "chicken",
+      "lesson": 13
+    },
+    {
+      "char": "蛋",
+      "readings": [
+        "dàn"
+      ],
+      "english": "egg",
+      "lesson": 13
+    },
+    {
+      "char": "先",
+      "readings": [
+        "xiān"
+      ],
+      "english": "first",
+      "lesson": 13
+    },
+    {
+      "char": "茶",
+      "readings": [
+        "chá"
+      ],
+      "english": "tea",
+      "lesson": 13
+    },
+    {
+      "char": "火",
+      "readings": [
+        "huǒ"
+      ],
+      "english": "fire",
+      "lesson": 14
+    },
+    {
+      "char": "写",
+      "readings": [
+        "xiě"
+      ],
+      "english": "to write",
+      "lesson": 14
+    },
+    {
+      "char": "都",
+      "readings": [
+        "dōu"
+      ],
+      "english": "all, both",
+      "lesson": 14
+    },
+    {
+      "char": "汉",
+      "readings": [
+        "hàn"
+      ],
+      "english": "Han (Chinese)",
+      "lesson": 14
+    },
+    {
+      "char": "语",
+      "readings": [
+        "yǔ"
+      ],
+      "english": "language",
+      "lesson": 14
+    },
+    {
+      "char": "爱",
+      "readings": [
+        "ài"
+      ],
+      "english": "to love",
+      "lesson": 15
+    },
+    {
+      "char": "安",
+      "readings": [
+        "ān"
+      ],
+      "english": "peace; safe (Xi'an)",
+      "lesson": 15
+    },
+    {
+      "char": "北",
+      "readings": [
+        "běi"
+      ],
+      "english": "north",
+      "lesson": 15
+    },
+    {
+      "char": "京",
+      "readings": [
+        "jīng"
+      ],
+      "english": "capital (Beijing)",
+      "lesson": 15
+    },
+    {
+      "char": "飞",
+      "readings": [
+        "fēi"
+      ],
+      "english": "to fly",
+      "lesson": 15
+    },
+    {
+      "char": "场",
+      "readings": [
+        "chǎng"
+      ],
+      "english": "field, place",
+      "lesson": 15
+    },
+    {
+      "char": "接",
+      "readings": [
+        "jiē"
+      ],
+      "english": "to pick up, to receive",
+      "lesson": 15
+    },
+    {
+      "char": "住",
+      "readings": [
+        "zhù"
+      ],
+      "english": "to live, to stay",
+      "lesson": 15
+    },
+    {
+      "char": "二",
+      "readings": [
+        "èr"
+      ],
+      "english": "two",
+      "lesson": 4
+    },
+    {
+      "char": "三",
+      "readings": [
+        "sān"
+      ],
+      "english": "three",
+      "lesson": 4
+    },
+    {
+      "char": "四",
+      "readings": [
+        "sì"
+      ],
+      "english": "four",
+      "lesson": 4
+    },
+    {
+      "char": "五",
+      "readings": [
+        "wǔ"
+      ],
+      "english": "five",
+      "lesson": 4
+    },
+    {
+      "char": "六",
+      "readings": [
+        "liù"
+      ],
+      "english": "six",
+      "lesson": 4
+    },
+    {
+      "char": "七",
+      "readings": [
+        "qī"
+      ],
+      "english": "seven",
+      "lesson": 4
+    },
+    {
+      "char": "八",
+      "readings": [
+        "bā"
+      ],
+      "english": "eight",
+      "lesson": 4
+    },
+    {
+      "char": "九",
+      "readings": [
+        "jiǔ"
+      ],
+      "english": "nine",
+      "lesson": 4
+    },
+    {
+      "char": "十",
+      "readings": [
+        "shí"
+      ],
+      "english": "ten",
+      "lesson": 4
+    }
+  ]
+}

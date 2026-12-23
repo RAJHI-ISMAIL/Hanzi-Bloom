@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import LevelCard from '../components/LevelCard.astro';
+import levels from '../data/levels.json';
+const steps = [
+  ['听', 'Listen', 'Hear each syllable, word and character.'],
+  ['拼', 'Spell', 'See the initial, final and tone behind the pinyin.'],
+  ['写', 'Write', 'Follow the stroke order, then practise it yourself.'],
+];
+---
+<Base title="Course home">
+  <section class="band band-sky home-enter">
+    <div class="wrap intro">
+      <p class="eyebrow">HSK 1 · Study room</p>
+      <h1 id="home-greeting">Let's learn Chinese together</h1>
+      <p class="promise">Start with Pinyin &amp; Tones, or jump straight into HSK 1 lessons 1–15.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/start-here">Start here: Pinyin &amp; Tones</a>
+        <a class="btn btn-outline" href="/hsk1">Browse HSK 1 lessons</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Course map</h2>
+      <div class="levels">{levels.map((l) => <LevelCard {...l} />)}</div>
+    </div>
+  </section>
+
+  <section class="band band-sky">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        {steps.map(([char, name, text]) => (
+          <li><span lang="zh-Hans" aria-hidden="true">{char}</span><h3>{name}</h3><p>{text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .home-enter { animation: page-in 0.55s ease-out; }
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .intro { display: grid; gap: var(--s3); justify-items: start; }
+  .eyebrow {
+    margin: 0;
+    font-size: var(--text-small);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--roof);
+  }
+  .intro h1 { margin: 0; }
+  .promise { margin: 0; font-size: 1.15rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-block-start: var(--s2); }
+  .levels { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s4); }
+  .steps { display: grid; gap: var(--s4); padding: 0; margin: 0; list-style: none; }
+  .steps li { background: var(--card); border: 1px solid var(--stone); border-radius: 12px; padding: var(--s5); }
+  .steps span { display: block; font-size: 3.5rem; line-height: 1.2; }
+  .steps p { margin: 0; }
+  @media (min-width: 768px) {
+    .levels { grid-template-columns: repeat(5, 1fr); }
+    .steps { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-enter { animation: none; }
+  }
+</style>

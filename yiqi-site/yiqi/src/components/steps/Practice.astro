@@ -5,9 +5,16 @@ const item = (s: { sound: string; example: { zh: string; pinyin: string } }, opt
   ({ say: s.example.zh, answer: s.sound, options, show: `${s.example.zh} ${s.example.pinyin}` });
 const fromPairs = (titles: string[]) => data.pairs.filter((p) => titles.includes(p.title))
   .flatMap((p) => p.sides.map((s) => item(s, p.sides.map((x) => x.sound))));
+const toneOptions = data.tones.map((t) => t.name);
+const toneItems = data.tones.filter((t) => t.zh).map((t) => ({
+  say: t.zh!,
+  answer: t.name,
+  options: toneOptions,
+  show: `${t.zh} ${t.pinyin} (${t.name})`,
+}));
 ---
 <p>Play the sound, then pick what you heard.</p>
+<Quiz id="q-tones" title="Which tone did you hear?" items={toneItems} />
 <Quiz id="q-puff" title="Puff or no puff?" items={fromPairs(['z vs c', 'zh vs ch', 'j vs q', 'b vs p'])} />
 <Quiz id="q-tongue" title="Where is the tongue?" items={fromPairs(['z vs zh vs j', 's vs sh vs x', 'c vs ch vs q'])} />
 <Quiz id="q-nasal" title="n or l, -n or -ng?" items={fromPairs(['n vs l', '-n vs -ng'])} />
-<p class="todo">The tone quiz will be added with recorded audio.</p>

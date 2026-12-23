@@ -48,7 +48,7 @@
    "mark": "á",
    "contour": "rising",
    "pinyin": "má",
-   "zh": null
+   "zh": "麻"
   },
   {
    "tone": 3,
@@ -56,7 +56,7 @@
    "mark": "ǎ",
    "contour": "falling then rising (low)",
    "pinyin": "mǎ",
-   "zh": null
+   "zh": "马"
   },
   {
    "tone": 4,
@@ -64,7 +64,7 @@
    "mark": "à",
    "contour": "sharp falling",
    "pinyin": "mà",
-   "zh": null
+   "zh": "骂"
   },
   {
    "tone": 0,
@@ -103,7 +103,10 @@
     },
     {
      "sound": "f",
-     "example": null
+     "example": {
+      "zh": "法",
+      "pinyin": "fǎ"
+     }
     }
    ]
   },
@@ -120,7 +123,10 @@
     },
     {
      "sound": "t",
-     "example": null
+     "example": {
+      "zh": "同",
+      "pinyin": "tóng"
+     }
     },
     {
      "sound": "n",
@@ -266,7 +272,10 @@
     },
     {
      "sound": "w",
-     "example": null
+     "example": {
+      "zh": "问",
+      "pinyin": "wèn"
+     }
     }
    ]
   }
@@ -284,7 +293,10 @@
     },
     {
      "sound": "o",
-     "example": null
+     "example": {
+      "zh": "哦",
+      "pinyin": "ó"
+     }
     },
     {
      "sound": "e",
@@ -328,7 +340,10 @@
     },
     {
      "sound": "ei",
-     "example": null
+     "example": {
+      "zh": "没",
+      "pinyin": "méi"
+     }
     },
     {
      "sound": "ao",
@@ -339,7 +354,10 @@
     },
     {
      "sound": "ou",
-     "example": null
+     "example": {
+      "zh": "口",
+      "pinyin": "kǒu"
+     }
     }
    ]
   },
@@ -362,7 +380,10 @@
     },
     {
      "sound": "ang",
-     "example": null
+     "example": {
+      "zh": "上",
+      "pinyin": "shàng"
+     }
     },
     {
      "sound": "eng",
@@ -373,7 +394,10 @@
     },
     {
      "sound": "ong",
-     "example": null
+     "example": {
+      "zh": "同",
+      "pinyin": "tóng"
+     }
     }
    ]
   },
@@ -396,13 +420,16 @@
     },
     {
      "sound": "iao",
-     "example": null
+     "example": {
+      "zh": "叫",
+      "pinyin": "jiào"
+     }
     },
     {
      "sound": "iu",
      "example": {
-      "zh": null,
-      "pinyin": "liú"
+      "zh": "六",
+      "pinyin": "liù"
      }
     },
     {
@@ -414,7 +441,10 @@
     },
     {
      "sound": "in",
-     "example": null
+     "example": {
+      "zh": "您",
+      "pinyin": "nín"
+     }
     },
     {
      "sound": "iang",
@@ -432,7 +462,10 @@
     },
     {
      "sound": "iong",
-     "example": null
+     "example": {
+      "zh": "兄",
+      "pinyin": "xiōng"
+     }
     }
    ]
   },
@@ -441,15 +474,24 @@
    "items": [
     {
      "sound": "ua",
-     "example": null
+     "example": {
+      "zh": "话",
+      "pinyin": "huà"
+     }
     },
     {
      "sound": "uo",
-     "example": null
+     "example": {
+      "zh": "我",
+      "pinyin": "wǒ"
+     }
     },
     {
      "sound": "uai",
-     "example": null
+     "example": {
+      "zh": "外",
+      "pinyin": "wài"
+     }
     },
     {
      "sound": "ui",
@@ -460,22 +502,31 @@
     },
     {
      "sound": "uan",
-     "example": null
+     "example": {
+      "zh": "关",
+      "pinyin": "guān"
+     }
     },
     {
      "sound": "un",
      "example": {
-      "zh": null,
-      "pinyin": "kūn"
+      "zh": "问",
+      "pinyin": "wèn"
      }
     },
     {
      "sound": "uang",
-     "example": null
+     "example": {
+      "zh": "床",
+      "pinyin": "chuáng"
+     }
     },
     {
      "sound": "ueng",
-     "example": null
+     "example": {
+      "zh": "翁",
+      "pinyin": "wēng"
+     }
     }
    ]
   },
@@ -485,18 +536,21 @@
     {
      "sound": "üe",
      "example": {
-      "zh": null,
-      "pinyin": "yuè"
+      "zh": "学",
+      "pinyin": "xué"
      }
     },
     {
      "sound": "üan",
-     "example": null
+     "example": {
+      "zh": "院",
+      "pinyin": "yuàn"
+     }
     },
     {
      "sound": "ün",
      "example": {
-      "zh": null,
+      "zh": "云",
       "pinyin": "yún"
      }
     }

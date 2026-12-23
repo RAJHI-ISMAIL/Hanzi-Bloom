@@ -20,7 +20,7 @@ const { c } = Astro.props;
         <>
           <span class="py big" lang="zh-Latn">{s.pinyin}</span>
           <AudioButton say={c.char} label={`${s.pinyin}, ${toneName(s.tone)}`} />
-          <Breakdown syllable={s} />
+          <Breakdown syllable={s} say={c.char} />
         </>
       ))}
       {c.notes && <p>{c.notes}</p>}

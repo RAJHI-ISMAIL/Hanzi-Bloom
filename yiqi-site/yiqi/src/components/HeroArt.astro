@@ -17,4 +17,13 @@ const flowers = [[62, 46, 1.2], [118, 74, .9], [170, 58, 1.1], [214, 104, .8], [
     </g>
   ))}
 </svg>
-<style>.art { inline-size: min(100%, 420px); block-size: auto; }</style>
+<style>
+  .art { inline-size: min(100%, 380px); block-size: auto; animation: hero-float 6s ease-in-out infinite; }
+  @keyframes hero-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .art { animation: none; }
+  }
+</style>

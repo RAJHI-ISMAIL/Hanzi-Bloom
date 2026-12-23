@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import AudioButton from '../components/AudioButton.astro';
+import phrases from '../data/phrases.json';
+import '../styles/pinyin.css';
+---
+<Base title="HSK 1 Phrases">
+  <div class="wrap band">
+    <div class="title-row">
+      <h1>HSK 1 Phrases</h1>
+      <a class="btn btn-outline" href="/characters">All characters</a>
+    </div>
+    <p>Everyday phrases, months, and days built from the HSK 1 characters. Tap any audio button to hear it.</p>
+    <p id="audio-status" role="status"></p>
+
+    {phrases.groups.map((g) => (
+      <section class="phrase-group">
+        <h2>{g.title}</h2>
+        <ul class="grid phrase-grid">
+          {g.items.map((item) => (
+            <li class="box phrase-card">
+              <div class="phrase-text">
+                <span class="zh phrase-zh" lang="zh-Hans">{item.zh}</span>
+                <span class="py" lang="zh-Latn">{item.pinyin}</span>
+                <span>{item.english}</span>
+              </div>
+              <AudioButton say={item.zh} label={`${item.zh}, ${item.pinyin}`} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section class="phrase-group">
+      <h2>Days &amp; Months</h2>
+      <h3>Days of the week</h3>
+      <ul class="grid phrase-grid">
+        {phrases.days.map((d) => (
+          <li class="box phrase-card">
+            <div class="phrase-text">
+              <span class="zh phrase-zh" lang="zh-Hans">{d.zh}</span>
+              <span class="py" lang="zh-Latn">{d.pinyin}</span>
+              <span>{d.english}</span>
+            </div>
+            <AudioButton say={d.zh} label={`${d.zh}, ${d.pinyin}`} />
+          </li>
+        ))}
+      </ul>
+
+      <h3>Months</h3>
+      <ul class="grid phrase-grid">
+        {phrases.months.map((m) => (
+          <li class="box phrase-card">
+            <div class="phrase-text">
+              <span class="zh phrase-zh" lang="zh-Hans">{m.zh}</span>
+              <span class="py" lang="zh-Latn">{m.pinyin}</span>
+              <span>{m.english}</span>
+            </div>
+            <AudioButton say={m.zh} label={`${m.zh}, ${m.pinyin}`} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>
+<style>
+  .phrase-group { margin-block-start: var(--s6); }
+  .phrase-group h3 { margin-block: var(--s4) var(--s3); }
+  .phrase-grid { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+  .phrase-card { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+  .phrase-text { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
+  .phrase-zh { font-size: 1.75rem; line-height: 1.3; }
+</style>

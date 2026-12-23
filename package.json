@@ -1,0 +1,11 @@
+{
+  "name": "hanzi-bloom",
+  "private": true,
+  "scripts": {
+    "start": "powershell -NoProfile -Command \"$d = if ($env:NVM_HOME) { $env:NVM_HOME } else { 'C:\\nvm4w\\nodejs' }; $n = Join-Path $d 'v22.24.0'; if (Test-Path $n) { $env:PATH = \\\"$n;$env:PATH\\\" }; Set-Location yiqi-site\\yiqi; npm run dev\"",
+    "dev": "npm start",
+    "build": "powershell -NoProfile -Command \"$d = if ($env:NVM_HOME) { $env:NVM_HOME } else { 'C:\\nvm4w\\nodejs' }; $n = Join-Path $d 'v22.24.0'; if (Test-Path $n) { $env:PATH = \\\"$n;$env:PATH\\\" }; Set-Location yiqi-site\\yiqi; npm run build\"",
+    "preview": "powershell -NoProfile -Command \"$d = if ($env:NVM_HOME) { $env:NVM_HOME } else { 'C:\\nvm4w\\nodejs' }; $n = Join-Path $d 'v22.24.0'; if (Test-Path $n) { $env:PATH = \\\"$n;$env:PATH\\\" }; Set-Location yiqi-site\\yiqi; npm run preview\"",
+    "check": "powershell -NoProfile -Command \"$d = if ($env:NVM_HOME) { $env:NVM_HOME } else { 'C:\\nvm4w\\nodejs' }; $n = Join-Path $d 'v22.24.0'; if (Test-Path $n) { $env:PATH = \\\"$n;$env:PATH\\\" }; Set-Location yiqi-site\\yiqi; npm run check\""
+  }
+}

@@ -1,7 +1,7 @@
 ---
 interface Props {
   level: number;
-  active?: 'overview' | 'characters' | 'phrases' | 'vocabulary' | 'lessons';
+  active?: 'overview' | 'characters' | 'phrases' | 'vocabulary' | 'lessons' | 'quiz';
 }
 const { level, active = 'overview' } = Astro.props;
 const base = `/hsk/${level}`;
@@ -11,6 +11,7 @@ const items = [
   { id: 'phrases', label: 'Phrases', href: `${base}#phrases` },
   { id: 'vocabulary', label: 'Vocabulary', href: `${base}#vocabulary` },
   { id: 'lessons', label: 'Lessons', href: `${base}#lessons` },
+  { id: 'quiz', label: 'Quiz', href: `${base}#quiz` },
 ] as const;
 ---
 <nav class="hsk-subnav" aria-label={`HSK ${level} sections`}>

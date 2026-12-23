@@ -3,8 +3,10 @@ import DownloadButton from './DownloadButton.astro';
 import AudioButton from './AudioButton.astro';
 import HskSubnav from './HskSubnav.astro';
 import NumbersAndCounting from './NumbersAndCounting.astro';
+import Quiz from './Quiz.astro';
 import { characters, lessons } from '../lib/data';
 import { toneName } from '../lib/pinyin';
+import { characterMemoryQuiz, phraseQuiz, numberQuiz } from '../lib/quiz';
 import phrases from '../data/phrases.json';
 
 interface LevelMeta {
@@ -24,6 +26,10 @@ interface Props {
 const { meta } = Astro.props;
 const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const totalPhrases = phrases.groups.reduce((s, g) => s + g.items.length, 0) + phrases.months.length + phrases.days.length;
+const memoryQuiz = characterMemoryQuiz(characters, 12);
+const allPhraseItems = [...phrases.groups.flatMap((g) => g.items), ...phrases.days, ...phrases.months, ...phrases.relativeDays];
+const hsk1PhraseQuiz = phraseQuiz(allPhraseItems, 10);
+const hsk1NumberQuiz = numberQuiz([...phrases.numbers1to10, ...phrases.tensExamples], 10);
 ---
 <section class="band band-sky level-hero" id="overview">
   <div class="wrap">
@@ -244,6 +250,20 @@ const totalPhrases = phrases.groups.reduce((s, g) => s + g.items.length, 0) + ph
           <button type="button" class="btn btn-outline" id="reset">Reset progress</button>
           <p id="reset-status" role="status"></p>
         </div>
+      </section>
+
+      <!-- Section E: Quiz -->
+      <section class="hsk-sec" id="quiz" aria-labelledby="sec-quiz">
+        <div class="sec-head">
+          <div>
+            <span class="sec-zh" lang="zh-Hans">测验</span>
+            <h2 id="sec-quiz">Quiz</h2>
+          </div>
+          <p class="sec-note">Practice characters, phrases, and numbers in both directions.</p>
+        </div>
+        <Quiz id="hsk1-memory-quiz" title="Characters (Meaning ↔ Character)" items={memoryQuiz} store="hsk1-memory" />
+        <Quiz id="hsk1-phrase-quiz" title="Phrases (Phrase ↔ Meaning)" items={hsk1PhraseQuiz} store="hsk1-phrases" />
+        <Quiz id="hsk1-number-quiz" title="Numbers (1–100)" items={hsk1NumberQuiz} store="hsk1-numbers" />
       </section>
     </>
   ) : (

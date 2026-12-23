@@ -8,6 +8,7 @@ const { id, title, items, store } = Astro.props;
   <div class="bar"><span></span></div>
   <p class="count"></p>
   <p class="prompt"></p>
+  <p class="focus-char" lang="zh-Hans" hidden></p>
   <button type="button" class="btn btn-outline play">Play the sound</button>
   <div class="options"></div>
   <p class="feedback" role="status"></p>
@@ -18,20 +19,29 @@ const { id, title, items, store } = Astro.props;
   import { speak } from '../lib/speak';
   import { read, write } from '../lib/progress';
   import type { QuizItem as Item } from '../lib/quiz';
+  const hasZh = (s: string) => /[\u4e00-\u9fff]/.test(s);
   document.querySelectorAll<HTMLElement>('.quiz').forEach((root) => {
     const q = <T extends Element>(s: string) => root.querySelector<T & HTMLElement>(s)!;
     const all: Item[] = JSON.parse(root.dataset.items!);
     let order: Item[] = [], n = 0, score = 0;
-    const next = q<HTMLButtonElement>('.next'), fb = q('.feedback'), box = q('.options'), play = q<HTMLButtonElement>('.play');
+    const next = q<HTMLButtonElement>('.next'), fb = q('.feedback'), box = q('.options'), play = q<HTMLButtonElement>('.play'), focus = q('.focus-char');
     function show() {
       const item = order[n];
       q('.count').textContent = `Question ${n + 1} of ${order.length}`;
       q('.bar span').style.inlineSize = `${(n / order.length) * 100}%`;
       fb.textContent = ''; fb.className = 'feedback'; next.hidden = true; play.hidden = !item.say;
       q('.prompt').textContent = item.prompt ?? '';
+      if (item.focus) {
+        focus.textContent = item.focus;
+        focus.hidden = false;
+      } else {
+        focus.textContent = '';
+        focus.hidden = true;
+      }
       box.replaceChildren(...item.options.map((o) => {
         const b = document.createElement('button');
-        b.type = 'button'; b.textContent = o; b.className = 'answer';
+        b.type = 'button'; b.textContent = o; b.className = hasZh(o) ? 'answer is-zh' : 'answer';
+        if (hasZh(o)) b.lang = 'zh-Hans';
         b.onclick = () => {
           const ok = o === item.answer;
           if (ok) score++;
@@ -54,7 +64,7 @@ const { id, title, items, store } = Astro.props;
     next.onclick = () => {
       if (next.textContent === 'Try again') return start();
       if (++n < order.length) return show();
-      box.replaceChildren(); play.hidden = true; q('.count').textContent = '';
+      box.replaceChildren(); play.hidden = true; focus.hidden = true; q('.count').textContent = '';
       fb.className = 'feedback'; fb.textContent = `You got ${score} of ${order.length}.`;
       next.textContent = 'Try again';
       q('.prompt').textContent = '';
@@ -69,8 +79,18 @@ const { id, title, items, store } = Astro.props;
   .quiz .bar { block-size: 8px; background: var(--blossom); border-radius: 999px; overflow: hidden; }
   .quiz .bar span { display: block; block-size: 100%; background: var(--seal); }
   .quiz .count { color: var(--ink-muted); font-size: var(--text-small); margin-block: var(--s2); }
-  .quiz .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: var(--s3); margin-block: var(--s4); }
-  .quiz .answer { min-block-size: 56px; font: 700 1.375rem var(--font-body); color: var(--ink); background: var(--paper); border: 2px solid var(--stone); border-radius: 12px; cursor: pointer; }
+  .quiz .prompt { font-size: 1.125rem; font-weight: 700; margin-block: var(--s2); }
+  .quiz .focus-char {
+    font-family: var(--font-zh-serif);
+    font-size: clamp(2.75rem, 8vw, 4.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-block: var(--s2) var(--s4);
+  }
+  .quiz .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); margin-block: var(--s4); }
+  .quiz .answer { min-block-size: 56px; padding: var(--s2) var(--s3); font: 700 clamp(0.95rem, 2.5vw, 1.2rem)/1.3 var(--font-body); color: var(--ink); background: var(--paper); border: 2px solid var(--stone); border-radius: 12px; cursor: pointer; }
+  .quiz .answer.is-zh { font-family: var(--font-zh-serif); font-size: clamp(1.35rem, 4vw, 1.85rem); font-weight: 700; }
   .quiz .answer:disabled { cursor: default; }
   .quiz .answer.right { border-color: var(--ok); outline: 2px solid var(--ok); }
   .quiz .answer.right::after { content: " ✓"; }
